@@ -136,3 +136,18 @@ test('QA-001-S05: README opens with the fab-setup banner', () => {
   assert.equal(firstFencedBlock(readme), banner);
   assert.ok(readme.includes('npx skills add neekipatel/fab'));
 });
+
+test('PLAN-20261224-002 QA-001-S01: the factory schema URL is the fab URL in all three places', () => {
+  const expectedUrl = 'https://raw.githubusercontent.com/neekipatel/fab/main/skills/fab/assets/factory.schema.json';
+  const prefix = '# yaml-language-server: $schema=';
+  const factoryLine = readFileSync(path.join(ROOT, 'skills', 'fab', 'factory.yaml'), 'utf8').split(/\r?\n/)[0];
+  const authoringLines = readFileSync(path.join(ROOT, 'skills', 'fab', 'references', 'authoring.md'), 'utf8')
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith(prefix));
+  const schema = JSON.parse(readFileSync(path.join(ROOT, 'skills', 'fab', 'assets', 'factory.schema.json'), 'utf8'));
+
+  assert.equal(factoryLine, prefix + expectedUrl);
+  assert.equal(authoringLines.length, 1, 'authoring.md must have exactly one schema modeline');
+  assert.equal(authoringLines[0], factoryLine);
+  assert.equal(schema.$id, expectedUrl);
+});
