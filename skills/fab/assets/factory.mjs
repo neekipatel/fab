@@ -148,7 +148,7 @@ export function renderShellCommand(template, resolve) {
 // Locating a factory and its skills
 // ---------------------------------------------------------------------------
 
-/** `--factory` path, else the repository's .agents/factory.yaml, else the user's ~/.agents/fab/factory.yaml (written by /setup), else the bundled default. */
+/** `--factory` path, else the repository's .agents/factory.yaml, else the user's ~/.agents/fab/factory.yaml (written by /fab-setup), else the bundled default. */
 export function findFactory({ factory, repoRoot, home = os.homedir() }) {
   if (factory) return { path: path.resolve(factory), source: 'flag' };
   const repoFactory = path.join(repoRoot, REPO_FACTORY);

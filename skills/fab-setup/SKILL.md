@@ -1,6 +1,6 @@
 ---
-name: setup
-description: Use when the user is new to the software factory or wants to onboard, configure, or reconfigure it, or says "setup", "onboard me", or "choose models for the factory". Explains the factory in a few lines, copies the bundled factory.yaml to ~/.agents/factory.yaml so the user can edit it, scans the harness for available models, asks which model each stage should use (recommending one), writes the choices into that file, and says what else the user should set up. Never edits a repository's own .agents/factory.yaml.
+name: fab-setup
+description: Use when the user is new to the software factory or wants to onboard, configure, or reconfigure it, or says "setup", "fab-setup", "onboard me", or "choose models for the factory". Explains the factory in a few lines, copies the bundled factory.yaml to ~/.agents/factory.yaml so the user can edit it, scans the harness for available models, asks which model each stage should use (recommending one), writes the choices into that file, and says what else the user should set up. Never edits a repository's own .agents/factory.yaml.
 ---
 
 # Set Up the Software Factory

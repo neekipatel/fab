@@ -29,7 +29,7 @@ fab uses the first of these that exists:
 
 1. `--factory <path>`
 2. `.agents/factory.yaml` at the repository root, next to any repository skills in `.agents/skills/`
-3. `~/.agents/fab/factory.yaml`, the user's own factory for every repository without one (the `setup` skill writes it)
+3. `~/.agents/fab/factory.yaml`, the user's own factory for every repository without one (the `fab-setup` skill writes it)
 4. the `factory.yaml` bundled with the fab skill
 
 Start from the bundled one: copy it to `.agents/factory.yaml` and edit it. Then:

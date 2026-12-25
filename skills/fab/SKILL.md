@@ -32,7 +32,7 @@ fab uses the first of these that exists:
 
 1. `--factory <path>`, when the user names one
 2. `.agents/factory.yaml` at the repository root: the team's own factory
-3. `~/.agents/fab/factory.yaml`: the user's own factory, written by the `setup` skill
+3. `~/.agents/fab/factory.yaml`: the user's own factory, written by the `fab-setup` skill
 4. the bundled `factory.yaml` beside this file
 
 A factory lists **stages**. Each stage runs one skill and declares its **outputs** (files, optionally mirrored as GitHub issue artifacts), the **done** checks that say its work is finished, optional **gates** (questions for a person, asked after the work, or `at: before` it), optional **rework** routes back to an earlier stage, and **to**: the next stage. [references/authoring.md](references/authoring.md) documents every field. Read it only when the user asks to change, write, or explain a factory.
@@ -166,7 +166,7 @@ When the user corrects a design, structure, or convention during a run, apply th
 - **Factory flow** (a missing stage, a gate in the wrong place) → propose an edit to the repository's `.agents/factory.yaml`, showing the exact change.
 - **General rule** any repository would benefit from → propose it as a suggested follow-up change to the stage skill's `SKILL.md` or to this one, showing the exact text.
 
-Never rely only on agent-local memory: other developers and CI runs do not see it. Propose the edit and make it only after the user approves. When a stage needed more than a quick correction, suggest `/retro` before ending the session.
+Never rely only on agent-local memory: other developers and CI runs do not see it. Propose the edit and make it only after the user approves. When a stage needed more than a quick correction, suggest a retrospective with the `retro` skill, which is not bundled with fab: install it with `npx skills add neekipatel/home.agents --skill retro`.
 
 ## Report
 
