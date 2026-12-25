@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/neekipatel/home.agents/main/plugins/np/skills/fab/assets/factory.schema.json
+#
+# The default fab factory: a GitHub issue or an idea becomes a PRD, a tech plan,
+# an evidence plan, an implementation (implement, AGENTS.md sync, review, evidence
+# capture), and a pull request. People approve the PRD and the plan; after the
+# plan is approved, fab runs to the pull request.
+#
+# To change the steps for a repository, copy this file to .agents/factory.yaml
+# and edit it. references/authoring.md documents every field.
+schemaVersion: fab/v1
+name: issue-to-pr
+description: GitHub issue or idea → PRD → tech plan → evidence plan → implementation → AGENTS.md sync → review → evidence → pull request
+
+workItem:
+  id: feature_id
+  dir: thoughts/{feature_id}
+  fromIssue:                                       # an issue's feature_id, when no local folder links to it yet
+    - { artifact: plan.md, field: Feature }        # the plan records the feature_id itself
+    - { artifact: prd.md, field: Feature }         # the PRD's feature name, kebab-cased
+
+start: feature
+
+stages:
+  feature:
+    skill: create-feature
+    description: Write the PRD
+    args: ["{issue}", "{prd.path}"]                # create-feature takes an issue or a description, not a feature_id
+    outputs:
+      prd: { path: "{dir}/prd.md", issueArtifact: prd.md }
+    done:
+      # create-feature sets Ready only after every open question is answered.
+      - { output: prd, field: Status, is: Ready }
+    gates:
+      prd-review:
+        prompt: Review the PRD (prd.md v{prd.Version}). Approve it, or describe what to change.
+    to: plan
+
+  plan:
+    skill: create-tech-plan
+    description: Write the technical plan
+    outputs:
+      plan: { path: "{dir}/plan.md", issueArtifact: plan.md }
+    done:
+      - { output: plan, field: Status, is: Ready }
+    gates:
+      plan-review:
+        prompt: |
+          Review the tech plan (plan.md v{plan.Version}). Approve it, or describe what to change.
+          Approving starts the build: fab writes the evidence plan, implements the plan,
+          pushes the branch, and opens a pull request without stopping for another review.
+    to: evidence
+
+  evidence:
+    skill: create-evidence-plan
+    description: Write the reviewer evidence plan
+    outputs:
+      evidence: { path: "{dir}/evidence.md", issueArtifact: evidence.md }
+    done:
+      - { output: evidence, field: Status, is: Ready }
+      - { output: evidence, field: Plan Version, is: "{plan.Version}" }   # out of date after a plan revision
+    rework:
+      # Blocked against the current plan: the plan is missing a task the evidence needs.
+      - stage: plan
+        when:
+          - { output: evidence, field: Status, is: Blocked }
+          - { output: evidence, field: Plan Version, is: "{plan.Version}" }
+        feedback: The evidence plan (evidence.md v{evidence.Version}) is Blocked. Add the tasks its Blockers section asks for.
+    to: implement
+
+  implement:
+    skill: exec-implement
+    description: Implement every plan task, one checkpoint commit each
+    outputs:
+      state: { path: "{dir}/execution-state.yml" }
+    done:
+      # The four execution stages share this state file, declared once here as `state`;
+      # each stage's done check reads its own scalar field of it.
+      - { output: state, field: progress.implement, is: done }
+      # An execution of an older plan or evidence plan is not this one.
+      - { output: state, field: plan.version, is: "{plan.Version}" }
+      - { output: state, field: inputs.evidence.version, is: "{evidence.Version}" }
+    to: agents-md
+
+  agents-md:
+    skill: exec-agents-md
+    description: Sync the AGENTS.md files of the changed folders
+    done:
+      - { output: state, field: progress.agents_md, is: done }
+      # An execution of an older plan or evidence plan is not this one.
+      - { output: state, field: plan.version, is: "{plan.Version}" }
+      - { output: state, field: inputs.evidence.version, is: "{evidence.Version}" }
+    to: review
+
+  review:
+    skill: exec-review
+    description: Review the whole plan's implementation
+    done:
+      - { output: state, field: progress.review, is: done }
+      # An execution of an older plan or evidence plan is not this one.
+      - { output: state, field: plan.version, is: "{plan.Version}" }
+      - { output: state, field: inputs.evidence.version, is: "{evidence.Version}" }
+    to: evidence-capture
+
+  evidence-capture:
+    skill: exec-evidence
+    description: Capture the reviewer evidence from the final commit
+    done:
+      - { output: state, field: status, is: completed }
+      # An execution of an older plan or evidence plan is not this one.
+      - { output: state, field: plan.version, is: "{plan.Version}" }
+      - { output: state, field: inputs.evidence.version, is: "{evidence.Version}" }
+    to: pull-request
+
+  pull-request:
+    skill: create-github-pr
+    description: Push the branch and open the pull request
+    done:
+      - run: gh pr view {state.repository.branch} --json isDraft --jq .isDraft
+        is: "false"
+    to: end

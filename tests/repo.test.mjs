@@ -1,0 +1,138 @@
+// QA-001: Repository contract tests (PLAN-20261224-001).
+// Run with: node --test tests/repo.test.mjs
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKILLS_DIR = path.join(ROOT, 'skills');
+const README = path.join(ROOT, 'README.md');
+
+const EXPECTED_SKILLS = [
+  'agents-md-sync',
+  'create-evidence-plan',
+  'create-feature',
+  'create-github-pr',
+  'create-tech-plan',
+  'exec-agents-md',
+  'exec-evidence',
+  'exec-implement',
+  'exec-review',
+  'fab',
+  'fab-setup',
+  'github-issue-artifacts',
+];
+
+const TEXT_EXTENSIONS = new Set(['.md', '.mjs', '.js', '.json', '.yaml', '.yml', '.txt', '.sh']);
+
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+}
+
+const skillTextFiles = () => walk(SKILLS_DIR).filter((file) => TEXT_EXTENSIONS.has(path.extname(file)));
+const rel = (file) => path.relative(ROOT, file).split(path.sep).join('/');
+
+function frontmatterName(file) {
+  const match = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  assert.ok(match, `${rel(file)} has no frontmatter`);
+  const line = match[1].split(/\r?\n/).find((l) => /^name:/.test(l));
+  assert.ok(line, `${rel(file)} frontmatter has no name`);
+  return line.slice('name:'.length).trim().replace(/^['"]|['"]$/g, '');
+}
+
+function firstFencedBlock(text) {
+  const match = text.match(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/m);
+  return match ? match[1] : null;
+}
+
+test('QA-001-S01: exactly the 12 skills, each named after its folder', () => {
+  const folders = readdirSync(SKILLS_DIR).filter((name) => existsSync(path.join(SKILLS_DIR, name, 'SKILL.md')));
+  for (const folder of folders) {
+    assert.equal(frontmatterName(path.join(SKILLS_DIR, folder, 'SKILL.md')), folder, `skills/${folder}/SKILL.md name`);
+  }
+  assert.equal(folders.length, 12);
+  assert.deepEqual([...folders].sort(), [...EXPECTED_SKILLS].sort());
+  assert.ok(folders.includes('fab-setup'));
+  assert.ok(!folders.includes('setup'));
+});
+
+test('QA-001-S02: every cross-skill reference resolves inside the repository', () => {
+  // Matches `../name/`, `../../name/`, ... The lookbehind skips `.../name/`, which the
+  // github-issue-artifacts SKILL.md uses as an ellipsis in REST API paths
+  // (`POST .../artifacts`), not as a relative filesystem path.
+  const REF = /(?<![.\w])((?:\.\.\/)+)([A-Za-z0-9_.-]+)\//g;
+  const problems = [];
+  let count = 0;
+  for (const file of skillTextFiles()) {
+    const skill = path.relative(SKILLS_DIR, file).split(path.sep)[0];
+    const skillDir = path.join(SKILLS_DIR, skill);
+    // Markdown writes paths relative to the skill folder (`<skill-dir>/../x/`); code
+    // (import specifiers, `new URL(..., import.meta.url)`, path.join(ASSET_DIR, ...))
+    // resolves them against the file's own folder.
+    const base = path.extname(file) === '.md' ? skillDir : path.dirname(file);
+    for (const match of readFileSync(file, 'utf8').matchAll(REF)) {
+      count += 1;
+      const target = path.resolve(base, match[1] + match[2]);
+      const where = `${rel(file)}: ${match[0]} -> ${rel(target)}`;
+      const inSkills = path.dirname(target) === SKILLS_DIR && EXPECTED_SKILLS.includes(path.basename(target));
+      const inSameSkill = target.startsWith(skillDir + path.sep);
+      if (!inSkills && !inSameSkill) problems.push(`${where} (outside the bundled skills)`);
+      else if (!existsSync(target) || !statSync(target).isDirectory()) problems.push(`${where} (missing folder)`);
+    }
+  }
+  assert.ok(count > 0, 'expected at least one ../<name>/ reference');
+  assert.deepEqual(problems, []);
+});
+
+test('QA-001-S03: the bundled factory validates and finds every stage skill', () => {
+  const run = spawnSync(process.execPath, ['skills/fab/assets/fab.mjs', 'validate', '--json'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  assert.equal(run.status, 0, run.stderr);
+  const result = JSON.parse(run.stdout);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.stages.length > 0);
+  for (const stage of result.stages) {
+    assert.ok(stage.skill_path, `stage ${stage.name} has no skill_path`);
+    const resolved = path.resolve(ROOT, stage.skill_path);
+    assert.ok(resolved.startsWith(SKILLS_DIR + path.sep), `stage ${stage.name}: ${stage.skill_path} is not under skills/`);
+    assert.ok(existsSync(resolved), `stage ${stage.name}: ${stage.skill_path} does not exist`);
+  }
+});
+
+test('QA-001-S04: no reference to the old skill name or to an installed retro', () => {
+  const patterns = [
+    // Boundary so `/fab-setup` and `fab-setup` do not match.
+    /(^|[^\w-])\/setup\b/,
+    /`setup` skill/,
+    /name: setup\b/,
+    /\/retro\b/,
+  ];
+  const hits = [];
+  for (const file of [...skillTextFiles(), README]) {
+    readFileSync(file, 'utf8')
+      .split(/\r?\n/)
+      .forEach((line, i) => {
+        for (const pattern of patterns) {
+          if (pattern.test(line)) hits.push(`${rel(file)}:${i + 1}: ${pattern} :: ${line.trim()}`);
+        }
+      });
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('QA-001-S05: README opens with the fab-setup banner', () => {
+  const readme = readFileSync(README, 'utf8');
+  const banner = firstFencedBlock(readFileSync(path.join(SKILLS_DIR, 'fab-setup', 'SKILL.md'), 'utf8'));
+  assert.ok(banner, 'skills/fab-setup/SKILL.md has no fenced block');
+  assert.equal(firstFencedBlock(readme), banner);
+  assert.ok(readme.includes('npx skills add neekipatel/fab'));
+});

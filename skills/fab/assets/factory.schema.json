@@ -1,0 +1,237 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/neekipatel/home.agents/main/plugins/np/skills/fab/assets/factory.schema.json",
+  "title": "fab factory.yaml",
+  "description": "A fab software factory: stages that each run one skill, the checks that say a stage is done, human gates, and transitions. See references/authoring.md.",
+  "type": "object",
+  "required": ["schemaVersion", "name", "start", "stages"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "fab/v1" },
+    "name": { "type": "string", "minLength": 1, "description": "The factory's name, shown in status." },
+    "description": { "type": "string" },
+    "workItem": { "$ref": "#/$defs/workItem" },
+    "start": { "$ref": "#/$defs/startTransition" },
+    "stages": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$", "not": { "enum": ["start", "end"] } },
+      "additionalProperties": { "$ref": "#/$defs/stage" }
+    }
+  },
+  "$defs": {
+    "workItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How a work item is named and where its files live.",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "default": "feature_id", "description": "Template variable that holds the work item id." },
+        "dir": { "type": "string", "default": "thoughts/{feature_id}", "description": "The work item's folder; must contain {<id>} as one whole path segment." },
+        "fromIssue": {
+          "description": "Where to read the id from a GitHub issue's artifacts (kebab-cased).",
+          "oneOf": [
+            { "$ref": "#/$defs/fromIssue" },
+            { "type": "array", "items": { "$ref": "#/$defs/fromIssue" } }
+          ]
+        },
+        "issueField": { "type": "string", "default": "GitHub Issue", "description": "Field in a local output that links it to an issue." }
+      }
+    },
+    "fromIssue": {
+      "type": "object",
+      "required": ["artifact", "field"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact": { "type": "string" },
+        "field": { "type": "string" }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "required": ["skill", "done", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "skill": {
+          "description": "The skill that does this stage's work: a name, or { path } relative to this file.",
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "name": { "type": "string" }, "path": { "type": "string" } }
+            }
+          ]
+        },
+        "description": { "type": "string", "description": "One line shown in status." },
+        "instructions": { "type": "string", "description": "Extra instructions passed to the skill with this stage." },
+        "args": { "type": "string", "description": "Arguments for the skill. Default: the issue URL, else the work item id." },
+        "model": {
+          "type": "object",
+          "description": "The model this stage runs on, per CLI.",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "claude": { "type": "string", "minLength": 1 },
+            "opencode": { "type": "string", "minLength": 1 }
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$" },
+          "additionalProperties": { "$ref": "#/$defs/output" }
+        },
+        "done": { "$ref": "#/$defs/checks", "description": "Checks that say this stage's work is finished." },
+        "gates": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+          "additionalProperties": { "$ref": "#/$defs/gate" }
+        },
+        "rework": {
+          "oneOf": [
+            { "$ref": "#/$defs/rework" },
+            { "type": "array", "items": { "$ref": "#/$defs/rework" } }
+          ]
+        },
+        "to": { "$ref": "#/$defs/stageTransition" }
+      }
+    },
+    "output": {
+      "oneOf": [
+        { "type": "string", "description": "Path to the output file." },
+        {
+          "type": "object",
+          "required": ["path"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string" },
+            "issueArtifact": { "type": "string", "description": "Name of the GitHub issue artifact that holds the source-of-truth copy." }
+          }
+        }
+      ]
+    },
+    "gate": {
+      "type": "object",
+      "required": ["prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": { "type": "string", "description": "The question to ask; templates such as {plan.Version} are filled in." },
+        "at": { "enum": ["after", "before"], "default": "after" },
+        "answers": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "description": "Allowed answers. Default [approve, revise] (after) or [approve] (before). Empty: only approvedWhen can answer."
+        },
+        "approvedWhen": { "$ref": "#/$defs/checks" }
+      }
+    },
+    "rework": {
+      "type": "object",
+      "required": ["stage", "when"],
+      "additionalProperties": false,
+      "properties": {
+        "stage": { "type": "string", "description": "An earlier stage to send the work back to." },
+        "when": { "$ref": "#/$defs/checks" },
+        "feedback": { "type": "string" }
+      }
+    },
+    "checks": {
+      "oneOf": [
+        { "$ref": "#/$defs/check" },
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/check" } }
+      ]
+    },
+    "check": {
+      "oneOf": [
+        { "$ref": "#/$defs/fieldCheck" },
+        { "$ref": "#/$defs/existsCheck" },
+        { "$ref": "#/$defs/runCheck" }
+      ]
+    },
+    "fieldCheck": {
+      "type": "object",
+      "required": ["output", "field", "is"],
+      "additionalProperties": false,
+      "properties": {
+        "output": { "type": "string" },
+        "field": { "type": "string", "description": "Header-table row, front-matter key, or JSON path." },
+        "is": { "$ref": "#/$defs/isValue" }
+      }
+    },
+    "existsCheck": {
+      "type": "object",
+      "required": ["output", "exists"],
+      "additionalProperties": false,
+      "properties": {
+        "output": { "type": "string" },
+        "exists": { "type": "boolean" }
+      }
+    },
+    "runCheck": {
+      "type": "object",
+      "required": ["run"],
+      "additionalProperties": false,
+      "properties": {
+        "run": { "type": "string", "description": "A read-only shell command; passes when it exits 0 (and prints `is`, when given)." },
+        "json": { "type": "string", "description": "Dot path into the command's JSON output." },
+        "is": { "$ref": "#/$defs/isValue" }
+      }
+    },
+    "isValue": {
+      "oneOf": [
+        { "type": ["string", "number", "boolean"] },
+        { "type": "array", "minItems": 1, "items": { "type": ["string", "number", "boolean"] } }
+      ]
+    },
+    "gateCondition": {
+      "type": "object",
+      "required": ["gate", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "gate": { "type": "string" },
+        "answer": { "type": "string" }
+      }
+    },
+    "startTransition": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["stage", "when"],
+            "additionalProperties": false,
+            "properties": {
+              "stage": { "type": "string" },
+              "when": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/checks" }] }
+            }
+          }
+        }
+      ]
+    },
+    "stageTransition": {
+      "oneOf": [
+        { "type": "string", "description": "The next stage, or end." },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["stage", "when"],
+            "additionalProperties": false,
+            "properties": {
+              "stage": { "type": "string" },
+              "when": {
+                "oneOf": [
+                  { "type": "string", "description": "A plain-English condition the agent decides and records." },
+                  { "$ref": "#/$defs/gateCondition" },
+                  { "$ref": "#/$defs/checks" }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
