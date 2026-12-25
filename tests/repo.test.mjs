@@ -24,6 +24,7 @@ const EXPECTED_SKILLS = [
   'fab',
   'fab-setup',
   'github-issue-artifacts',
+  'retro',
 ];
 
 const TEXT_EXTENSIONS = new Set(['.md', '.mjs', '.js', '.json', '.yaml', '.yml', '.txt', '.sh']);
@@ -51,12 +52,12 @@ function firstFencedBlock(text) {
   return match ? match[1] : null;
 }
 
-test('QA-001-S01: exactly the 12 skills, each named after its folder', () => {
+test('QA-001-S01: exactly the 13 skills, each named after its folder', () => {
   const folders = readdirSync(SKILLS_DIR).filter((name) => existsSync(path.join(SKILLS_DIR, name, 'SKILL.md')));
   for (const folder of folders) {
     assert.equal(frontmatterName(path.join(SKILLS_DIR, folder, 'SKILL.md')), folder, `skills/${folder}/SKILL.md name`);
   }
-  assert.equal(folders.length, 12);
+  assert.equal(folders.length, 13);
   assert.deepEqual([...folders].sort(), [...EXPECTED_SKILLS].sort());
   assert.ok(folders.includes('fab-setup'));
   assert.ok(!folders.includes('setup'));
@@ -108,13 +109,12 @@ test('QA-001-S03: the bundled factory validates and finds every stage skill', ()
   }
 });
 
-test('QA-001-S04: no reference to the old skill name or to an installed retro', () => {
+test('QA-001-S04: no reference to the old skill name', () => {
   const patterns = [
     // Boundary so `/fab-setup` and `fab-setup` do not match.
     /(^|[^\w-])\/setup\b/,
     /`setup` skill/,
     /name: setup\b/,
-    /\/retro\b/,
   ];
   const hits = [];
   for (const file of [...skillTextFiles(), README]) {
@@ -124,6 +124,18 @@ test('QA-001-S04: no reference to the old skill name or to an installed retro', 
         for (const pattern of patterns) {
           if (pattern.test(line)) hits.push(`${rel(file)}:${i + 1}: ${pattern} :: ${line.trim()}`);
         }
+      });
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('issue #10: the migrated retro skill never names the repository it came from', () => {
+  const hits = [];
+  for (const file of [...skillTextFiles(), README, path.join(ROOT, 'AGENTS.md')]) {
+    readFileSync(file, 'utf8')
+      .split(/\r?\n/)
+      .forEach((line, i) => {
+        if (/home[.-]agents/i.test(line)) hits.push(`${rel(file)}:${i + 1}: ${line.trim()}`);
       });
   }
   assert.deepEqual(hits, []);
