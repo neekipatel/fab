@@ -166,7 +166,7 @@ When the user corrects a design, structure, or convention during a run, apply th
 - **Factory flow** (a missing stage, a gate in the wrong place) → propose an edit to the repository's `.agents/factory.yaml`, showing the exact change.
 - **General rule** any repository would benefit from → propose it as a suggested follow-up change to the stage skill's `SKILL.md` or to this one, showing the exact text.
 
-Never rely only on agent-local memory: other developers and CI runs do not see it. Propose the edit and make it only after the user approves. When a stage needed more than a quick correction, suggest a retrospective with the `retro` skill, which is not bundled with fab: install it with `npx skills add neekipatel/home.agents --skill retro`.
+Never rely only on agent-local memory: other developers and CI runs do not see it. Propose the edit and make it only after the user approves. When a stage needed more than a quick correction and the user has the `retro` skill installed, suggest a retrospective with it.
 
 ## Report
 

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/neekipatel/home.agents/main/plugins/np/skills/fab/assets/factory.schema.json",
+  "$id": "https://raw.githubusercontent.com/neekipatel/fab/main/skills/fab/assets/factory.schema.json",
   "title": "fab factory.yaml",
   "description": "A fab software factory: stages that each run one skill, the checks that say a stage is done, human gates, and transitions. See references/authoring.md.",
   "type": "object",

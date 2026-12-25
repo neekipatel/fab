@@ -46,8 +46,6 @@ npx skills add neekipatel/fab -g
 
 The factory needs all 12 skills, so install the whole package and do not pick skills with `--skill`.
 
-If you used the `np` plugin from `neekipatel/home.agents`, uninstall it, or turn off its factory skills, before you use these. Otherwise both copies load, and `/fab` and `/np:fab` both answer the same request.
-
 ## Start a skill in your agent
 
 Each agent starts a skill its own way. Anything after the skill name is passed to the skill.
