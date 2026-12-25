@@ -43,7 +43,7 @@ node <fab>/assets/fab.mjs trust      # only when the factory has `run` checks
 For editor completion, keep the first line of the bundled file:
 
 ```yaml
-# yaml-language-server: $schema=https://raw.githubusercontent.com/neekipatel/home.agents/main/plugins/np/skills/fab/assets/factory.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/neekipatel/fab/main/skills/fab/assets/factory.schema.json
 ```
 
 fab parses a subset of YAML: mappings, lists, flow collections (`{ a: b }`, `[a, b]`), quoted and plain strings, block strings (`|`, `>`), and comments. Anchors, aliases, tags, and multiple documents are rejected. Values stay strings except `true`, `false`, and `null`, so `1.10` stays `"1.10"`. Quote any value that starts with `{` or `[`, such as `"{plan.Version}"`.

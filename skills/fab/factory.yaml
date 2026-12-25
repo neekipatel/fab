@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/neekipatel/home.agents/main/plugins/np/skills/fab/assets/factory.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/neekipatel/fab/main/skills/fab/assets/factory.schema.json
 #
 # The default fab factory: a GitHub issue or an idea becomes a PRD, a tech plan,
 # an evidence plan, an implementation (implement, AGENTS.md sync, review, evidence
