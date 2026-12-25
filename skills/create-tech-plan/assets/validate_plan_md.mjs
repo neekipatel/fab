@@ -14,7 +14,7 @@
  * source file whose folder does not exist yet).
  * Zero dependencies; Node.js 18+.
  */
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -991,5 +991,17 @@ function main(argv) {
   return result.valid ? 0 : 1;
 }
 
-const isEntryPoint = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// Node runs a module from its real path, so import.meta.url never names a symlink,
+// while argv[1] keeps the path the caller typed (for example ~/.claude/skills/...).
+// Compare real paths, or the CLI silently does nothing when run through a symlink.
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+const isEntryPoint = isMainModule();
 if (isEntryPoint) process.exitCode = main(process.argv.slice(2));
