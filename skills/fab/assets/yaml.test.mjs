@@ -107,6 +107,14 @@ test('empty document and leading document marker', () => {
   assert.deepEqual(parseYaml('---\na: b\n'), { a: 'b' });
 });
 
+test('a plain value containing ": " is rejected, as in YAML; quoting it keeps the text', () => {
+  const unquoted = 'name: x\ndescription: in one local docs: sync AGENTS.md commit\n';
+  assert.throws(() => parseYaml(unquoted), (error) => error instanceof YamlError && /line 2: a plain value cannot contain ": "; quote it/.test(error.message));
+  assert.throws(() => parseYaml('- item: value:\n'), /line 1: a plain value cannot contain ": "/);
+  const quoted = parseYaml("name: x\ndescription: 'the factory''s docs: sync AGENTS.md commit'\n");
+  assert.equal(quoted.description, "the factory's docs: sync AGENTS.md commit");
+});
+
 test('rejects what it does not support, with line numbers', () => {
   const cases = [
     ['a: b\n\tc: d\n', /line 2: tabs/],

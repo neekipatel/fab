@@ -602,7 +602,7 @@ function commandRecord(positional, flags) {
     if (!gate) throw new CliError(`unknown gate "${gateName}" (gates: ${[...factory.gates.keys()].join(', ') || 'none'})`);
     // A pending revise can be replaced: the reviewer changed their mind, or the revision changed nothing.
     if (!['gate', 'revise'].includes(current?.action) || current.gate !== gateName) {
-      throw new CliError(`${gateName} is not waiting for an answer; fab is at: ${current ? `${current.action}${current.stage ? ` ${current.stage}` : ''}${current.gate ? ` ${current.gate}` : ''}` : 'nothing'}`);
+      throw new CliError(`${gateName} is not waiting for an answer; fab is at: ${current ? `${current.action}${current.stage ? ` ${current.stage}` : ''}${current.gate ? ` ${current.gate}` : ''}` : 'nothing'}. To send an approved stage back, run its skill as a revision; the new output version reopens the gate.`);
     }
     if (!gate.answers.includes(answer)) throw new CliError(`"${answer}" is not an answer of ${gateName} (${gate.answers.join(', ')})`);
     if (answer !== 'approve' && !flags.feedback) throw new CliError(`answer ${answer} needs --feedback with what to change`);

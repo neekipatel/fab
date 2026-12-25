@@ -108,6 +108,7 @@ function setup() {
         encoding: 'utf8',
         env: {
           ...process.env,
+          HOME: root, // keep the user's own ~/.agents/fab/factory.yaml out of the tests
           GH_BIN: shim,
           FAKE_GH_STATE: ghState,
           FAB_TRUST_FILE: path.join(root, 'trust.json'),
@@ -340,7 +341,7 @@ test('walks the default factory from a Draft PRD to the pull request', withWorld
   // Gate answers are validated.
   let r = w.run('record', 'gate', 'password-reset', 'plan-review', 'approve');
   assert.equal(r.status, 1);
-  assert.match(r.stderr, /plan-review is not waiting for an answer/);
+  assert.match(r.stderr, /plan-review is not waiting for an answer; fab is at: gate feature prd-review\. To send an approved stage back, run its skill as a revision; the new output version reopens the gate\./);
   r = w.run('record', 'gate', 'password-reset', 'prd-review', 'revise');
   assert.match(r.stderr, /needs --feedback/);
 
@@ -432,6 +433,25 @@ test('a PRD change after the plan was approved reopens the PRD gate first', with
   // The plan was approved against PRD v0.2, so its gate asks again too.
   const next = w.json('status', 'password-reset');
   assert.deepEqual([next.current.gate, next.current.stale.changed], ['plan-review', [{ output: 'prd', from: '0.2', to: '0.3' }]]);
+}));
+
+test('an approved stage is sent back by revising its output, never by a new gate answer', withWorld((w) => {
+  w.write(`${DIR}/prd.md`, prd('Ready', '0.2'));
+  w.json('record', 'gate', 'password-reset', 'prd-review', 'approve');
+  w.write(`${DIR}/plan.md`, plan('Ready', '0.1'));
+  w.json('record', 'gate', 'password-reset', 'plan-review', 'approve');
+  assert.equal(w.json('status', 'password-reset').current.stage, 'evidence');
+
+  // A later stage finds a defect in the approved PRD: recording a new answer is refused, with the route to take.
+  const r = w.run('record', 'gate', 'password-reset', 'prd-review', 'revise', '--feedback', 'the PRD counts 13 skills but lists 12');
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /prd-review is not waiting for an answer; fab is at: start evidence\. To send an approved stage back, run its skill as a revision; the new output version reopens the gate\./);
+
+  // Rerunning the feature stage's skill as a revision bumps the PRD version, which reopens its gate as changed.
+  w.write(`${DIR}/prd.md`, prd('Ready', '0.3'));
+  const s = w.json('status', 'password-reset');
+  assert.deepEqual([s.current.stage, s.current.action, s.current.gate], ['feature', 'gate', 'prd-review']);
+  assert.deepEqual(s.current.stale.changed, [{ output: 'prd', from: '0.2', to: '0.3' }]);
 }));
 
 test('a new work item from a description starts at the first stage', withWorld((w) => {

@@ -226,6 +226,7 @@ Each evidence item carries the same six parts as the original contract: an ID, *
   Generic text such as `attach screenshots` or `tests pass` is invalid.
 - **Artifacts** lists exact bundle-relative output paths, one per row, each unique across the whole document. Resolve every `{scenario}`, `{page}`, `{width}`, `{height}`, `{checkpoint}`, `{locale}`, or similar token. The validator rejects placeholders, absolute paths, `.`/`..` segments, directories, URLs, and duplicates. An artifact's purpose belongs in Instructions and Acceptance, never next to the filename. `evidence-manifest.json` is never an item artifact.
 - **Acceptance** lists feature-specific pass conditions that answer the reviewer question, including the relevant safety and redaction conditions.
+  Each condition checks one observable fact that no other condition in the item already checks. Never add a summary condition such as "every case matches" over the item's own conditions: one defect would then fail several conditions, and each needs its own waiver.
 - Everything listed is required by being present. Do not list alternative paths. Pick the one applicable output, or list each triggered output separately.
 
 ### Repository-wide checks
@@ -240,6 +241,8 @@ A repository-wide check is one whose result depends on files this feature does n
 2. **It passes:** use the repository-wide condition.
 3. **It fails, or you could not run it:** check only the changed files, meaning the files the plan's tasks create or modify that the check covers. When the tool accepts file arguments, name those files in the command (`npx eslint src/a.ts src/b.ts`). Otherwise keep the command and limit the condition to findings in those files (`` `npx tsc --noEmit` reports no error in `src/a.ts` or `src/b.ts` ``).
 4. Record the outcome in **1.4 Classification Notes**: the command, the base commit's short SHA, whether it passed, failed (and how many failures), or could not be run, and which items now check only the changed files.
+
+A command over files the feature creates cannot run at the base commit. Instead, confirm its invocation form against the tool's `--help`, its documentation, or an existing file of the same kind. Record how in **1.4 Classification Notes**. When it cannot be confirmed, record a blocker naming the plan task whose acceptance criterion carries it. For example, on Node 22 `node --test <dir>` treats the directory as a module and runs no test, while `node --test '<dir>/**/*.test.mjs'` runs the suites.
 
 Evidence adds up across layers. One genuinely shared output may live on one item whose Change Types and Source Refs include every applicable layer. But UI proof never replaces an API review kit, API results never replace database safety proof, and a generic scan never replaces a control-specific security negative case.
 

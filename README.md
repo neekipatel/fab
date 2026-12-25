@@ -107,6 +107,8 @@ fab stops twice for you:
 1. **PRD review.** Read the PRD (`thoughts/<feature_id>/prd.md`, also attached to the issue). Answer `approve`, or describe what to change and fab revises it and asks again.
 2. **Plan review.** Read the technical plan (`thoughts/<feature_id>/plan.md`, also on the issue) and answer the same way.
 
+To send an approved document back, for example when a later stage finds a mistake in the PRD, ask fab to revise it: fab reruns that stage's skill with the mistake as the revision request. The new version reopens the document's review, and every later approval is asked again.
+
 Approving the plan starts the build. fab writes the evidence plan, implements the plan, syncs AGENTS.md, reviews, captures the evidence, pushes the branch, and opens a pull request without stopping again.
 
 fab keeps its progress in the files and issue artifacts each stage writes, so you can stop at any point. To resume, or to see where a feature is, run `/fab` with the same issue in any session:
@@ -141,6 +143,16 @@ fab runs these 12 skills. You can also start any of them on its own.
 | [create-github-pr](skills/create-github-pr/SKILL.md) | Pushes the branch, uploads the evidence, and opens the pull request. |
 | [github-issue-artifacts](skills/github-issue-artifacts/SKILL.md) | Reads and updates the files attached to a GitHub issue. |
 | [agents-md-sync](skills/agents-md-sync/SKILL.md) | Creates, refreshes, or checks the AGENTS.md files of a repository. |
+
+## Develop
+
+Run every test from the repository root. The installer test needs network access the first time it runs.
+
+```sh
+node --test 'skills/**/*.test.mjs' 'tests/*.test.mjs'
+```
+
+`tests/skill_frontmatter.test.mjs` parses each `SKILL.md` frontmatter strictly, as the installer does. Quote any `description` that contains `: `, or the installer skips the skill.
 
 ## License
 
