@@ -695,7 +695,7 @@ test('rejects a passing evidence item with missing, empty, symlinked, or unasses
   assert.throws(() => recordEvidenceItem(state, 'EVID-001', evidencePass(item), FIXED_NOW), /missing from the evidence bundle/);
   writeArtifacts(bundle, item);
   writeFileSync(path.join(bundle, item.declared_artifacts[0]), '');
-  assert.throws(() => recordEvidenceItem(state, 'EVID-001', evidencePass(item), FIXED_NOW), /is empty/);
+  assert.throws(() => recordEvidenceItem(state, 'EVID-001', evidencePass(item), FIXED_NOW), /is empty: .*exit status/);
   rmSync(path.join(bundle, item.declared_artifacts[0]));
   writeFileSync(path.join(tempDir, 'outside.md'), 'secret');
   symlinkSync(path.join(tempDir, 'outside.md'), path.join(bundle, item.declared_artifacts[0]));

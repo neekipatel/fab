@@ -77,7 +77,7 @@ For each item that has not passed:
    Never add a restriction to the brief that contradicts the item's literal **Instructions**. A conflict between them and a safety rule is a stop for the user, not a brief edit.
 
    Give capture children no AGENTS.md by default. Include a folder's AGENTS.md, read from the capture checkout, only when the item's **Source Refs** point into that folder and that AGENTS.md documents how to run something there (a command, server, fixture, or reset).
-2. The child follows the instructions literally, including the named target, fixture, role, viewport, command, action sequence, and cleanup, using browser or computer-control tools when the item requires them. It writes each artifact to its exact bundle-relative path. It returns:
+2. The child follows the instructions literally, including the named target, fixture, role, viewport, command, action sequence, and cleanup, using browser or computer-control tools when the item requires them. It writes each artifact to its exact bundle-relative path. When an artifact holds command output, the child writes the command line and its exit status (`exit=<n>`) into the artifact after the output, even when the instructions do not say so, so a correct empty result such as "no matches" still leaves a non-empty file. It returns:
    - sanitized commands with exit statuses
    - started processes, with PIDs and readiness checks
    - cleanup results
@@ -96,7 +96,7 @@ node <skill-dir>/assets/execution_state.mjs evidence-item <state.yml> <EVID-id> 
   --result-json '<evidence-result-json>'
 ```
 
-   - **`PASS`**: requires `commands`, and one `acceptance_results` entry per condition, in order, with the condition's exact text, `PASS` (or a user-approved `WAIVED`), and a reason. The script checks that every declared artifact exists in the bundle, is a non-empty regular file, is not a symlink, and resolves inside the bundle. It records each file's size and SHA-256.
+   - **`PASS`**: requires `commands`, and one `acceptance_results` entry per condition, in order, with the condition's exact text, `PASS` (or a user-approved `WAIVED`), and a reason. The script checks that every declared artifact exists in the bundle, is a non-empty regular file, is not a symlink, and resolves inside the bundle. It records each file's size and SHA-256. An empty artifact is refused on purpose, since it looks the same as a capture that never ran. When a command's correct output is empty, recapture it with the command and its exit status recorded in the file; never make the file non-empty with filler.
    - **`FAIL`** with a `classification`:
      - `capture_defect`: the capture went wrong. Retry with a fresh child and the diagnostics. The fifth failed attempt blocks the item and the run.
      - `product_defect`: the implementation fails an acceptance condition. The script reopens the final review as `FAIL`, prefixing each finding with the item ID, and `progress.review` goes back to `pending`. Stop this stage here (see **Rulings**); do not run the repair loop.

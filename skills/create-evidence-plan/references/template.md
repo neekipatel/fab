@@ -137,6 +137,7 @@ Run `node <skill-dir>/assets/validate_evidence_md.mjs thoughts/{feature_id}/evid
 - [ ] **(V)** Every artifact is one unique, concrete, bundle-relative path with no placeholder, absolute path, traversal, directory, URL, or whitespace, and none appears in a plan task's Files table
 - [ ] **(V)** Totals, Primary Change Types, Security Overlay, Evidence Complete, Blockers, and Status agree
 - [ ] Instructions name the real command, target, fixture, and role; acceptance conditions are feature-specific
+- [ ] Every artifact that captures command output records the command and its exit status, so a correct "no matches" result is never an empty file
 - [ ] Every command, runner, fixture, and target in §1.3 exists in the repository or is created by a plan task
 - [ ] Every repository-wide check in an Acceptance condition passed at the base commit; otherwise it checks only the changed files, and §1.4 records the base result
 - [ ] If linked: the final upsert returned `created`, `recreated`, `updated`, or `unchanged`, or the sync failure was reported

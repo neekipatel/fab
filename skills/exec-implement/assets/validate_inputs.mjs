@@ -459,7 +459,19 @@ function runCli(argv) {
   for (const warning of manifest.warnings) process.stdout.write(`warning: ${warning.path}: ${warning.message}\n`);
 }
 
-const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// Node runs a module from its real path, so import.meta.url never names a symlink,
+// while argv[1] keeps the path the caller typed (for example ~/.claude/skills/...).
+// Compare real paths, or the CLI silently does nothing when run through a symlink.
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+const isCli = isMainModule();
 if (isCli) {
   try {
     runCli(process.argv.slice(2));

@@ -1779,7 +1779,12 @@ export function inspectArtifacts(bundlePath, declaredArtifacts) {
     }
     if (stat.isSymbolicLink()) throw new Error(`Artifact ${artifact} is a symlink`);
     if (!stat.isFile()) throw new Error(`Artifact ${artifact} is not a regular file`);
-    if (stat.size === 0) throw new Error(`Artifact ${artifact} is empty`);
+    if (stat.size === 0) {
+      // An empty file looks the same as a capture that never ran, so it is never accepted as proof.
+      throw new Error(`Artifact ${artifact} is empty: an empty file cannot show the capture ran. `
+        + 'When the correct output is empty (for example a search with no matches), recapture it with the '
+        + 'command and its exit status written into the file, for example `{ cmd; echo "exit=$?"; } > file`');
+    }
     const real = realpathSync(file);
     if (!real.startsWith(`${bundle}${path.sep}`)) throw new Error(`Artifact ${artifact} resolves outside the evidence bundle`);
     return { path: artifact, bytes: stat.size, sha256: sha256File(file) };
@@ -2310,8 +2315,19 @@ function formatError(error) {
   return `error: ${error.message}`;
 }
 
-const isCli = process.argv[1]
-  && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// Node runs a module from its real path, so import.meta.url never names a symlink,
+// while argv[1] keeps the path the caller typed (for example ~/.claude/skills/...).
+// Compare real paths, or the CLI silently does nothing when run through a symlink.
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+const isCli = isMainModule();
 
 if (isCli) {
   try {
