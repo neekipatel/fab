@@ -187,6 +187,7 @@ adyenClient.createSession({ amount: internallyConvertAmount(amount) })
 
 - **Vague**: "Should work correctly" ❌
 - **Specific**: "Returns 401 status code when token is invalid" ✅
+- **Runnable**: every command named in a criterion uses an invocation form confirmed for the repository's declared runtime and tool versions, by the tool's `--help` or documentation, or by running it on an existing file of the same kind. Prefer explicit file globs over a bare directory where the tool's directory handling varies by version. Example: on Node 22, `node --test skills/` fails with no test run; `node --test 'skills/**/*.test.mjs'` runs the suites.
 
 ### Dependency Management
 

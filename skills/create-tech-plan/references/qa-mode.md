@@ -11,7 +11,7 @@ Determine whether the repository supports automated testing, and of which kinds.
 - **Existing test files and directories** — `__tests__/`, `tests/`, `spec/`, `e2e/`, `*.test.*`, `*.spec.*`
 - **Installed testing libraries** — dev dependencies such as Jest, Vitest, Mocha, Playwright, Cypress, Testing Library, pytest, RSpec
 
-Classify the result as **unit/TDD**, **e2e**, **both**, or **none**, and note the frameworks, runner commands, test directories and naming patterns you found — the QA tasks must reuse them.
+Classify the result as **unit/TDD**, **e2e**, **both**, or **none**, and note the frameworks, runner commands, test directories and naming patterns you found — the QA tasks must reuse them. Every runner command a QA task names must be runnable on the declared toolchain (see **Runnable** under Acceptance Criteria Quality in `references/architecture-principles.md`); when no runner exists yet, confirm the new command's form before naming it.
 
 ## Test implementation mode (automation supported)
 

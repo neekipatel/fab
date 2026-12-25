@@ -10,6 +10,9 @@
  * Not supported (rejected with an error): anchors, aliases, tags, complex
  * keys, and multiple documents.
  *
+ * Like YAML itself, a plain (unquoted) value containing `: ` is rejected:
+ * `description: a docs: sync b` must be quoted.
+ *
  * Plain scalars stay strings, except `true`, `false`, `null`, and `~`.
  * `1.10` is the string "1.10", so versions and similar values never change.
  */
@@ -369,6 +372,8 @@ class Parser {
         if (nextComment !== -1) break;
       }
     }
+    // As in YAML itself: `: ` (or a trailing `:`) cannot appear inside a plain scalar value. Quote the value instead.
+    if (/:(\s|$)/.test(text)) throw this.error(`a plain value cannot contain ": "; quote it: ${text}`, index);
     return plainValue(text);
   }
 
