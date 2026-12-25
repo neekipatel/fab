@@ -24,6 +24,7 @@ const EXPECTED_SKILLS = [
   'fab',
   'fab-setup',
   'github-issue-artifacts',
+  'retro',
 ];
 
 // Project skills folder per agent, as the installer writes it.
@@ -71,7 +72,7 @@ for (const [agent, skillsFolder] of Object.entries(AGENTS)) {
       skillsDir = path.join(project, skillsFolder);
     });
 
-    test(`QA-002-S01 [${agent}]: project install places all 12 skills in ${skillsFolder}`, () => {
+    test(`QA-002-S01 [${agent}]: project install places all 13 skills in ${skillsFolder}`, () => {
       const output = `${install.stdout}\n${install.stderr}`;
       assert.equal(install.status, 0, `npx skills add exited ${install.status}:\n${output}`);
       assert.ok(existsSync(skillsDir), `${skillsFolder} missing after install:\n${output}`);
@@ -80,7 +81,7 @@ for (const [agent, skillsFolder] of Object.entries(AGENTS)) {
       assert.deepEqual(
         [...installed].sort(),
         [...EXPECTED_SKILLS].sort(),
-        `installed ${installed.length} of 12 skills in ${skillsFolder}${skipped ? `; installer said:\n${skipped}` : ''}`,
+        `installed ${installed.length} of 13 skills in ${skillsFolder}${skipped ? `; installer said:\n${skipped}` : ''}`,
       );
     });
 

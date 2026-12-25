@@ -44,7 +44,7 @@ These install the skills into the current project. Add `-g` to install them for 
 npx skills add neekipatel/fab -g
 ```
 
-The factory needs all 12 skills, so install the whole package and do not pick skills with `--skill`.
+The factory needs all 13 skills, so install the whole package and do not pick skills with `--skill`.
 
 ### Versions
 
@@ -131,13 +131,23 @@ Run `/fab` with nothing after it to list the work items in the repository.
 
 fab never merges. When it finishes, it gives you the pull request link; reviewing and merging the pull request is your step.
 
+## Fix what went wrong: `/retro`
+
+When a run needed more than a quick correction, run `/retro` in the same session:
+
+```text
+/retro the plan added folders the feature did not need
+```
+
+It reads the session (or its transcript), traces each of your corrections to the skill line, template, `AGENTS.md` rule, or issue wording that caused it, and writes a report to `~/.agents/fab/retro/retro-<unix-ms>.md`, named by the Unix time in milliseconds. Each retro first deletes the retros there that are more than a week old. With your approval, it files the fix as an issue in the fab repository or in your repository, so the next run gets it right for everyone. It never edits skills or opens a pull request itself.
+
 ## Customize the factory
 
 `~/.agents/fab/factory.yaml` is your own factory: edit it to change the model, stages, or gates for every repository you work in. A repository's `.agents/factory.yaml`, when it has one, overrides it for everyone working in that repository. [skills/fab/references/authoring.md](skills/fab/references/authoring.md) documents every field.
 
 ## Skills
 
-fab runs these 12 skills. You can also start any of them on its own.
+fab ships these 13 skills. You can also start any of them on its own.
 
 | Skill | What it does |
 |---|---|
@@ -153,6 +163,7 @@ fab runs these 12 skills. You can also start any of them on its own.
 | [create-github-pr](skills/create-github-pr/SKILL.md) | Pushes the branch, uploads the evidence, and opens the pull request. |
 | [github-issue-artifacts](skills/github-issue-artifacts/SKILL.md) | Reads and updates the files attached to a GitHub issue. |
 | [agents-md-sync](skills/agents-md-sync/SKILL.md) | Creates, refreshes, or checks the AGENTS.md files of a repository. |
+| [retro](skills/retro/SKILL.md) | Runs a blameless retrospective on a run that needed correcting and, with your approval, files the fixes as issues. |
 
 ## Develop
 

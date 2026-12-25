@@ -2,7 +2,7 @@
 
 ## Project overview
 
-fab is a software factory for coding agents, shipped as a package of 12 agent skills. Given a GitHub issue or an idea, it writes a PRD, a technical plan, and an evidence plan; after a human approves the PRD and the plan, it implements every plan task (one local commit each), syncs the changed folders' AGENTS.md files, reviews and repairs the whole change, captures reviewer evidence, pushes the branch, and opens a pull request. Merging is always left to a human.
+fab is a software factory for coding agents, shipped as a package of 13 agent skills. Given a GitHub issue or an idea, it writes a PRD, a technical plan, and an evidence plan; after a human approves the PRD and the plan, it implements every plan task (one local commit each), syncs the changed folders' AGENTS.md files, reviews and repairs the whole change, captures reviewer evidence, pushes the branch, and opens a pull request. Merging is always left to a human.
 
 - Users install it with `npx skills add neekipatel/fab` (Claude Code, Codex, OpenCode, Pi). It installs from git, not npm.
 - The `fab` skill is the foreman: it reads a `factory.yaml`, works out each stage's state from the artifacts the stage skills already wrote (PRD/plan status, `execution-state.yml`, the pull request), runs the next stage, and stops only at human gates. The stage skills do the work.
@@ -14,7 +14,7 @@ fab is a software factory for coding agents, shipped as a package of 12 agent sk
 .
 ├── package.json        # version (semver, private) and `npm test`; no dependencies
 ├── README.md           # user docs: install, /fab-setup, /fab, skill table, develop, release
-├── skills/             # the 12 shipped skills, one folder each
+├── skills/             # the 13 shipped skills, one folder each
 │   ├── fab/                    # orchestrator: SKILL.md, bundled factory.yaml,
 │   │   ├── assets/             #   fab.mjs CLI, factory.mjs, state.mjs, yaml.mjs, factory.schema.json
 │   │   └── references/         #   authoring.md (factory.yaml field reference)
@@ -28,7 +28,8 @@ fab is a software factory for coding agents, shipped as a package of 12 agent sk
 │   ├── exec-evidence/          # stage: capture reviewer evidence
 │   ├── create-github-pr/       # stage: push, upload evidence, open the PR
 │   ├── github-issue-artifacts/ # shared helper: issue_artifacts.mjs over `gh api`
-│   └── agents-md-sync/         # standalone: create/refresh/check AGENTS.md files
+│   ├── agents-md-sync/         # standalone: create/refresh/check AGENTS.md files
+│   └── retro/                  # standalone: blameless retro of a run (validate_retro_md.mjs, session_transcript.mjs, retro_store.mjs)
 └── tests/              # repository-wide contract tests (layout, frontmatter, install, symlinks, version)
 ```
 
@@ -37,11 +38,11 @@ Inside a skill folder: `SKILL.md` (required), `assets/` for scripts, schemas, an
 ## Global conventions
 
 ### Skills
-- Exactly these 12 skills ship; `tests/repo.test.mjs` pins the list. Adding, removing, or renaming one means updating that test, the README skill table, and the version (see Releases).
+- Exactly these 13 skills ship; `tests/repo.test.mjs` pins the list. Adding, removing, or renaming one means updating that test, the README skill table, and the version (see Releases).
 - Each `SKILL.md` starts with YAML frontmatter whose `name` equals its folder name and whose `description` is a non-empty string. Quote any `description` containing `: ` (single quotes, `''` to escape); the installer silently skips a skill whose frontmatter does not parse strictly.
 - Cross-skill references use relative paths (`../<skill>/...`). In Markdown they resolve from the skill folder; in code, from the file's own folder. They must point inside the bundled skills; never reference an installed location such as `~/.claude/skills`.
 - Skills are written as instructions to an agent: imperative, plain language, explicit about what the skill never does (push, merge, approve, etc.).
-- Do not reintroduce the old `setup` skill name or a `retro` skill reference; a test checks for them.
+- Do not reintroduce the old `setup` skill name; a test checks for it. Never name the repository the skills were migrated from; a test checks for that too.
 
 ### Scripts
 - Node.js ESM (`.mjs`), Node `>=22.20`, zero dependencies: import only `node:` built-ins and sibling files.

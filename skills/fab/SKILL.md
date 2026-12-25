@@ -169,7 +169,7 @@ When the user corrects a design, structure, or convention during a run, apply th
 - **Factory flow** (a missing stage, a gate in the wrong place) → propose an edit to the repository's `.agents/factory.yaml`, showing the exact change.
 - **General rule** any repository would benefit from → propose it as a suggested follow-up change to the stage skill's `SKILL.md` or to this one, showing the exact text.
 
-Never rely only on agent-local memory: other developers and CI runs do not see it. Propose the edit and make it only after the user approves. When a stage needed more than a quick correction and the user has the `retro` skill installed, suggest a retrospective with it.
+Never rely only on agent-local memory: other developers and CI runs do not see it. Propose the edit and make it only after the user approves. When a stage needed more than a quick correction, suggest running the `retro` skill (`../retro/SKILL.md`) in the same session: it traces each correction to its cause and, with the user's approval, files the fix where every future run will see it.
 
 ## Report
 

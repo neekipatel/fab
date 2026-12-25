@@ -26,7 +26,7 @@ Then say, in at most six lines: the factory turns a GitHub issue or an idea into
 
 ## 2. User factory file
 
-The user factory is `~/.agents/fab/factory.yaml`; `~/.agents/fab/` is fab's user folder, so keep other fab files (run records, retro reports) there too. fab uses it when a repository has no `.agents/factory.yaml`.
+The user factory is `~/.agents/fab/factory.yaml`; `~/.agents/fab/` is fab's user folder, so keep other fab files there too (run records, and retro reports in `~/.agents/fab/retro/`). fab uses it when a repository has no `.agents/factory.yaml`.
 
 - Missing: copy the bundled `factory.yaml` (the one in the `fab` skill folder beside this skill) there, creating `~/.agents/fab/`.
 - Present: tell the user, and edit it in place. Never overwrite it; ask before replacing anything but `model` entries.
