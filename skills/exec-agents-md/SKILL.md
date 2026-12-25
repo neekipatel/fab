@@ -1,6 +1,6 @@
 ---
 name: exec-agents-md
-description: Use when the factory's agents-md stage must run, or the user asks to run the final AGENTS.md sync of an executed feature plan, from a GitHub issue link or a feature ID. Runs one factory stage, the second of the four execution stages - attaches to the execution exec-implement started and, once every task has passed, brings the AGENTS.md files of the folders the run changed in sync, in one local docs: sync AGENTS.md commit, and records the final sync gate. Also owns the AGENTS.md sync step procedure that exec-implement and exec-review follow. Never runs tasks, the whole-plan review, or evidence capture, and never pushes or opens a pull request.
+description: 'Use when the factory''s agents-md stage must run, or the user asks to run the final AGENTS.md sync of an executed feature plan, from a GitHub issue link or a feature ID. Runs one factory stage, the second of the four execution stages - attaches to the execution exec-implement started and, once every task has passed, brings the AGENTS.md files of the folders the run changed in sync, in one local docs: sync AGENTS.md commit, and records the final sync gate. Also owns the AGENTS.md sync step procedure that exec-implement and exec-review follow. Never runs tasks, the whole-plan review, or evidence capture, and never pushes or opens a pull request.'
 metadata:
   argument-hint: '<GitHub issue URL | owner/repo#n> | <feature_id> | resume <feature_id>'
 ---
