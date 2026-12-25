@@ -46,6 +46,16 @@ npx skills add neekipatel/fab -g
 
 The factory needs all 12 skills, so install the whole package and do not pick skills with `--skill`.
 
+### Versions
+
+fab's version is in [package.json](package.json), and each release is a git tag `v<version>` with a [GitHub release](https://github.com/neekipatel/fab/releases). The commands above install the latest commit on `main`. To pin a release, add its tag:
+
+```sh
+npx skills add neekipatel/fab@v1.0.0
+```
+
+`npx skills check` reports when the installed skills differ from their source, and `npx skills update` installs the newer ones. The installer tracks each skill by commit and content hash, not by version number.
+
 ## Start a skill in your agent
 
 Each agent starts a skill its own way. Anything after the skill name is passed to the skill.
@@ -152,7 +162,25 @@ Run every test from the repository root. The installer test needs network access
 node --test 'skills/**/*.test.mjs' 'tests/*.test.mjs'
 ```
 
+`npm test` runs the same command.
+
 `tests/skill_frontmatter.test.mjs` parses each `SKILL.md` frontmatter strictly, as the installer does. Quote any `description` that contains `: `, or the installer skips the skill.
+
+### Release
+
+fab follows [semantic versioning](https://semver.org): a breaking change to `factory.yaml`, a skill's name, or its arguments is a major bump; a new skill or stage is a minor bump; a fix is a patch.
+
+1. In a pull request, set `version` in `package.json` with `npm version <major|minor|patch> --no-git-tag-version`, and merge it.
+2. Tag the merge commit on `main` and publish its release:
+
+   ```sh
+   git switch main && git pull
+   V=v$(node -p "require('./package.json').version")
+   git tag "$V" && git push origin "$V"
+   gh release create "$V" --generate-notes
+   ```
+
+`tests/version.test.mjs` fails when a `v*` tag is newer than `package.json`, or when the tag on `HEAD` does not match it.
 
 ## License
 

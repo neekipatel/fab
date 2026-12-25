@@ -1,0 +1,20 @@
+{
+  "name": "fab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A software factory for coding agents: give it a GitHub issue or an idea, approve two documents, get a pull request.",
+  "license": "MIT",
+  "author": "Neeki Patel",
+  "homepage": "https://github.com/neekipatel/fab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neekipatel/fab.git"
+  },
+  "bugs": "https://github.com/neekipatel/fab/issues",
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "test": "node --test 'skills/**/*.test.mjs' 'tests/*.test.mjs'"
+  }
+}
