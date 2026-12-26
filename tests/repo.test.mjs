@@ -13,6 +13,7 @@ const README = path.join(ROOT, 'README.md');
 
 const EXPECTED_SKILLS = [
   'agents-md-sync',
+  'create-dev-agent',
   'create-evidence-plan',
   'create-feature',
   'create-github-pr',
@@ -52,12 +53,12 @@ function firstFencedBlock(text) {
   return match ? match[1] : null;
 }
 
-test('QA-001-S01: exactly the 13 skills, each named after its folder', () => {
+test('QA-001-S01: exactly the 14 skills, each named after its folder', () => {
   const folders = readdirSync(SKILLS_DIR).filter((name) => existsSync(path.join(SKILLS_DIR, name, 'SKILL.md')));
   for (const folder of folders) {
     assert.equal(frontmatterName(path.join(SKILLS_DIR, folder, 'SKILL.md')), folder, `skills/${folder}/SKILL.md name`);
   }
-  assert.equal(folders.length, 13);
+  assert.equal(folders.length, 14);
   assert.deepEqual([...folders].sort(), [...EXPECTED_SKILLS].sort());
   assert.ok(folders.includes('fab-setup'));
   assert.ok(!folders.includes('setup'));
@@ -70,7 +71,8 @@ test('QA-001-S02: every cross-skill reference resolves inside the repository', (
   const REF = /(?<![.\w])((?:\.\.\/)+)([A-Za-z0-9_.-]+)\//g;
   const problems = [];
   let count = 0;
-  for (const file of skillTextFiles()) {
+  // Agent definitions quote example paths from other repositories (`../../packages/`), not skill references.
+  for (const file of skillTextFiles().filter((f) => !rel(f).includes('/agents/'))) {
     const skill = path.relative(SKILLS_DIR, file).split(path.sep)[0];
     const skillDir = path.join(SKILLS_DIR, skill);
     // Markdown writes paths relative to the skill folder (`<skill-dir>/../x/`); code
@@ -139,6 +141,20 @@ test('issue #10: the migrated retro skill never names the repository it came fro
       });
   }
   assert.deepEqual(hits, []);
+});
+
+test('issue #11: exec-implement ships its agents with portable frontmatter and tells the controller where they live', () => {
+  const dir = path.join(SKILLS_DIR, 'exec-implement', 'agents');
+  const files = readdirSync(dir).filter((f) => f.endsWith('.agent.md'));
+  assert.deepEqual(files.sort(), ['graphql-developer.agent.md', 'hono-developer.agent.md', 'laravel-rust-developer.agent.md']);
+  for (const f of files) {
+    const fm = readFileSync(path.join(dir, f), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    assert.ok(fm, `${f} has frontmatter`);
+    assert.match(fm[1], /^name: [^:\-][^:]*$/m, `${f} name`);
+    assert.match(fm[1], /^description: .+/m, `${f} description`);
+    assert.doesNotMatch(fm[1], /^(tools|model|handoffs):/m, `${f} stays portable`);
+  }
+  assert.match(readFileSync(path.join(SKILLS_DIR, 'exec-implement', 'references', 'shared.md'), 'utf8'), /<skill-dir>\/agents\/\*\.agent\.md/);
 });
 
 test('QA-001-S05: README opens with the fab-setup banner', () => {

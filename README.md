@@ -44,7 +44,7 @@ These install the skills into the current project. Add `-g` to install them for 
 npx skills add neekipatel/fab -g
 ```
 
-The factory needs all 13 skills, so install the whole package and do not pick skills with `--skill`.
+The factory needs all 14 skills, so install the whole package and do not pick skills with `--skill`.
 
 ### Versions
 
@@ -147,7 +147,7 @@ It reads the session (or its transcript), traces each of your corrections to the
 
 ## Skills
 
-fab ships these 13 skills. You can also start any of them on its own.
+fab ships these 14 skills. You can also start any of them on its own.
 
 | Skill | What it does |
 |---|---|
@@ -155,6 +155,7 @@ fab ships these 13 skills. You can also start any of them on its own.
 | [fab-setup](skills/fab-setup/SKILL.md) | Onboards you: copies the factory to `~/.agents/fab/factory.yaml` and picks a model per stage. |
 | [create-feature](skills/create-feature/SKILL.md) | Writes or revises the PRD from an issue or an idea and keeps it on the issue. |
 | [create-tech-plan](skills/create-tech-plan/SKILL.md) | Writes the technical plan of developer and QA tasks from the PRD. |
+| [create-dev-agent](skills/create-dev-agent/SKILL.md) | Interviews you, mines a reference repo or the docs, and writes a new developer, QA, or reviewer agent for a stack. |
 | [create-evidence-plan](skills/create-evidence-plan/SKILL.md) | Writes the evidence plan a reviewer uses to check the work. |
 | [exec-implement](skills/exec-implement/SKILL.md) | Implements every plan task in a fresh subagent, one local commit each. |
 | [exec-agents-md](skills/exec-agents-md/SKILL.md) | Brings the AGENTS.md files of the changed folders in sync. |

@@ -2,7 +2,7 @@
 
 ## Project overview
 
-fab is a software factory for coding agents, shipped as a package of 13 agent skills. Given a GitHub issue or an idea, it writes a PRD, a technical plan, and an evidence plan; after a human approves the PRD and the plan, it implements every plan task (one local commit each), syncs the changed folders' AGENTS.md files, reviews and repairs the whole change, captures reviewer evidence, pushes the branch, and opens a pull request. Merging is always left to a human.
+fab is a software factory for coding agents, shipped as a package of 14 agent skills. Given a GitHub issue or an idea, it writes a PRD, a technical plan, and an evidence plan; after a human approves the PRD and the plan, it implements every plan task (one local commit each), syncs the changed folders' AGENTS.md files, reviews and repairs the whole change, captures reviewer evidence, pushes the branch, and opens a pull request. Merging is always left to a human.
 
 - Users install it with `npx skills add neekipatel/fab` (Claude Code, Codex, OpenCode, Pi). It installs from git, not npm.
 - The `fab` skill is the foreman: it reads a `factory.yaml`, works out each stage's state from the artifacts the stage skills already wrote (PRD/plan status, `execution-state.yml`, the pull request), runs the next stage, and stops only at human gates. The stage skills do the work.
@@ -14,15 +14,16 @@ fab is a software factory for coding agents, shipped as a package of 13 agent sk
 .
 ├── package.json        # version (semver, private) and `npm test`; no dependencies
 ├── README.md           # user docs: install, /fab-setup, /fab, skill table, develop, release
-├── skills/             # the 13 shipped skills, one folder each
+├── skills/             # the 14 shipped skills, one folder each
 │   ├── fab/                    # orchestrator: SKILL.md, bundled factory.yaml,
 │   │   ├── assets/             #   fab.mjs CLI, factory.mjs, state.mjs, yaml.mjs, factory.schema.json
 │   │   └── references/         #   authoring.md (factory.yaml field reference)
 │   ├── fab-setup/              # onboarding; its first fenced block is the banner the README must open with
+│   ├── create-dev-agent/       # standalone: author a new *.agent.md for a role and stack
 │   ├── create-feature/         # stage: PRD
 │   ├── create-tech-plan/       # stage: technical plan (template, validator, architecture principles)
 │   ├── create-evidence-plan/   # stage: evidence plan (template, validator)
-│   ├── exec-implement/         # stage: implement tasks (execution_state.mjs, validate_inputs.mjs)
+│   ├── exec-implement/         # stage: implement tasks (execution_state.mjs, validate_inputs.mjs, agents/*.agent.md)
 │   ├── exec-agents-md/         # stage: final AGENTS.md sync
 │   ├── exec-review/            # stage: whole-plan review and repair
 │   ├── exec-evidence/          # stage: capture reviewer evidence
@@ -38,7 +39,7 @@ Inside a skill folder: `SKILL.md` (required), `assets/` for scripts, schemas, an
 ## Global conventions
 
 ### Skills
-- Exactly these 13 skills ship; `tests/repo.test.mjs` pins the list. Adding, removing, or renaming one means updating that test, the README skill table, and the version (see Releases).
+- Exactly these 14 skills ship; `tests/repo.test.mjs` pins the list. Adding, removing, or renaming one means updating that test, the README skill table, and the version (see Releases).
 - Each `SKILL.md` starts with YAML frontmatter whose `name` equals its folder name and whose `description` is a non-empty string. Quote any `description` containing `: ` (single quotes, `''` to escape); the installer silently skips a skill whose frontmatter does not parse strictly.
 - Cross-skill references use relative paths (`../<skill>/...`). In Markdown they resolve from the skill folder; in code, from the file's own folder. They must point inside the bundled skills; never reference an installed location such as `~/.claude/skills`.
 - Skills are written as instructions to an agent: imperative, plain language, explicit about what the skill never does (push, merge, approve, etc.).

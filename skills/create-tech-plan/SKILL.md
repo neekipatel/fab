@@ -172,14 +172,15 @@ Every task in the plan — implementation and QA — carries an **Agent** cell n
 
 ### Discovering available agents
 
-During Phase 1, enumerate the agents available in the current environment (the agent roster surfaced to you at runtime, e.g. agents contributed by loaded plugins). Never hardcode the roster — it varies by workspace. Agents currently shipped by this plugin, as an example:
+During Phase 1, enumerate the agents available in the current environment: the agent roster the runtime surfaces, the harness's agent folders (such as `.claude/agents/`, `.github/agents/`, `.opencode/agent/`), and the agents fab ships in `../exec-implement/agents/`. Never hardcode the roster; it varies by workspace. The shipped agents, as an example:
 
 | Agent | Suited for |
 |-------|------------|
-| `Graphql Developer` | GraphQL API work — schema, resolvers, services (Apollo Server, TypeScript, Node.js) |
-| `Graphql QA` | Test automation for GraphQL services (Playwright, Jest, MSW) |
-| `Next Developer` | Next.js front-end work (App Router, TypeScript, Tailwind CSS, Apollo Client) |
-| `Web Developer` | Express + React SSR / HTMX web app work (Webpack, Tailwind CSS, TypeScript) |
+| `GraphQL Developer` | GraphQL API work: schema, resolvers, services (Apollo Server, TypeScript, Node.js) |
+| `Hono Developer` | API services on Hono, Bun, and Turborepo |
+| `Laravel Rust Developer` | Full-stack web apps on Laravel Rust, Inertia, React, and TypeScript |
+
+No QA agent ships; QA tasks use `auto` unless the environment lists a QA agent. To add an agent for another role or stack, use the `create-dev-agent` skill.
 
 ### Selection rules
 
