@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const EXPECTED_SKILLS = [
   'agents-md-sync',
+  'create-dev-agent',
   'create-evidence-plan',
   'create-feature',
   'create-github-pr',
@@ -72,7 +73,7 @@ for (const [agent, skillsFolder] of Object.entries(AGENTS)) {
       skillsDir = path.join(project, skillsFolder);
     });
 
-    test(`QA-002-S01 [${agent}]: project install places all 13 skills in ${skillsFolder}`, () => {
+    test(`QA-002-S01 [${agent}]: project install places all 14 skills in ${skillsFolder}`, () => {
       const output = `${install.stdout}\n${install.stderr}`;
       assert.equal(install.status, 0, `npx skills add exited ${install.status}:\n${output}`);
       assert.ok(existsSync(skillsDir), `${skillsFolder} missing after install:\n${output}`);
@@ -81,7 +82,7 @@ for (const [agent, skillsFolder] of Object.entries(AGENTS)) {
       assert.deepEqual(
         [...installed].sort(),
         [...EXPECTED_SKILLS].sort(),
-        `installed ${installed.length} of 13 skills in ${skillsFolder}${skipped ? `; installer said:\n${skipped}` : ''}`,
+        `installed ${installed.length} of 14 skills in ${skillsFolder}${skipped ? `; installer said:\n${skipped}` : ''}`,
       );
     });
 
