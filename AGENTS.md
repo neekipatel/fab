@@ -31,7 +31,11 @@ fab is a software factory for coding agents, shipped as a package of 14 agent sk
 │   ├── github-issue-artifacts/ # shared helper: issue_artifacts.mjs over `gh api`
 │   ├── agents-md-sync/         # standalone: create/refresh/check AGENTS.md files
 │   └── retro/                  # standalone: blameless retro of a run (validate_retro_md.mjs, session_transcript.mjs, retro_store.mjs)
-└── tests/              # repository-wide contract tests (layout, frontmatter, install, symlinks, version)
+├── site/               # the GitHub Pages website; see site/AGENTS.md and site/DESIGN.md
+│   ├── public/                 # published as is: index.html, site.css, site.js, 404.html, images
+│   └── scenes/                 # draw the isometric SVG scenes; site/build.mjs splices them into the pages
+├── .github/workflows/pages.yml # tests and deploys site/public on pushes to main
+└── tests/              # repository-wide contract tests (layout, frontmatter, install, symlinks, version, site)
 ```
 
 Inside a skill folder: `SKILL.md` (required), `assets/` for scripts, schemas, and test fixtures, `references/` for templates and documents the skill loads on demand.
@@ -60,6 +64,7 @@ Inside a skill folder: `SKILL.md` (required), `assets/` for scripts, schemas, an
 ### Docs
 - Keep the README in sync with behavior changes. It must open with the same banner as the first fenced block in `skills/fab-setup/SKILL.md`.
 - When a change makes an AGENTS.md inaccurate, update it in the same change.
+- The website (`site/public/index.html`) states the install command, the stages and gates of the bundled factory, and the 14 skills. Update it in the same change as any of those; `tests/site.test.mjs` fails until the page matches. `site/AGENTS.md` says how, including regenerating the scenes with `node site/build.mjs`.
 
 ### Git and releases
 - Conventional commit subjects: `feat:`, `fix:`, `test:`, `docs:`, `chore:`, imperative and lowercase. Work on a branch and merge to `main` through a pull request.

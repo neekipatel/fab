@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fab: a software factory for coding agents</title>
+<meta name="description" content="A software factory for coding agents: give it a GitHub issue or an idea, approve two documents, get a pull request. Open source, for Claude Code, Codex, OpenCode and Pi.">
+<link rel="canonical" href="https://neekipatel.github.io/fab/">
+<meta name="theme-color" content="#FAFAF9">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fab">
+<meta property="og:title" content="fab: a software factory for coding agents">
+<meta property="og:description" content="Give it a GitHub issue or an idea, approve two documents, get a pull request.">
+<meta property="og:url" content="https://neekipatel.github.io/fab/">
+<meta property="og:image" content="https://neekipatel.github.io/fab/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The fab factory floor: an issue rides a conveyor belt past eight machines and two approval gates to a tray marked yours to merge.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>
+  // Before first paint: "js" when scripts run, "walk" when motion is allowed too (see site.js).
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('walk');
+</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="#top" aria-label="fab, top of page">
+      <img src="favicon.svg" width="26" height="26" alt="">
+      fab
+    </a>
+    <ul class="nav-links">
+      <li><a href="#start">Get started</a></li>
+      <li><a href="https://github.com/neekipatel/fab">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="intro wrap" aria-labelledby="hero-title">
+    <h1 id="hero-title">Follow one issue through the factory.</h1>
+    <p class="lead">A software factory for coding agents: give it a GitHub issue or an idea, approve two documents, get a pull request.</p>
+    <div class="install">
+      <code id="install-cmd">npx skills add neekipatel/fab</code>
+      <button class="copy" type="button" data-copy="npx skills add neekipatel/fab" aria-describedby="install-cmd">Copy</button>
+    </div>
+    <p class="visually-hidden" role="status" id="copy-status"></p>
+    <p class="hint">
+      <span class="hint-walk">Scroll to move issue #27 down the belt, from the loading dock to your tray.</span>
+      <span class="hint-static">Below, issue #27 has already made the trip, from the loading dock to your tray.</span>
+    </p>
+  </section>
+
+  <section id="floor" class="floor" aria-labelledby="floor-title">
+    <div class="stage wrap">
+      <figure class="scene-wrap">
+<!-- scene:floor: generated from site/scenes/floor.mjs by node site/build.mjs; do not edit by hand -->
+<svg class="scene" viewBox="0 0 1200 700" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="scene-title">The fab factory floor</title>
+<desc id="scene-desc">An isometric factory. A conveyor belt carries an issue card from a loading dock marked /fab past eight machines (feature, plan, evidence, implement, refresh agents.md, review, evidence capture, pull request) and two gates where you approve, to a tray labelled yours to merge. The yellow fab robot stands beside the belt.</desc>
+<polygon class="slab" points="191.6,92.2 1156.4,574.6 990.8,657.4 26,175"/>
+<g class="dock"><polygon class="dock top" points="191.6,94 306.8,151.6 170,220 54.8,162.4"/><polygon class="dock left" points="54.8,175 170,232.6 170,220 54.8,162.4"/><polygon class="dock right" points="306.8,164.2 170,232.6 170,220 306.8,151.6"/>
+<polygon class="crate top" points="191.6,68.8 234.8,90.4 191.6,112 148.4,90.4"/><polygon class="crate left" points="148.4,126.4 191.6,148 191.6,112 148.4,90.4"/><polygon class="crate right" points="234.8,126.4 191.6,148 191.6,112 234.8,90.4"/><polygon class="crate top" points="234.8,104.8 270.8,122.8 234.8,140.8 198.8,122.8"/><polygon class="crate left" points="198.8,151.6 234.8,169.6 234.8,140.8 198.8,122.8"/><polygon class="crate right" points="270.8,151.6 234.8,169.6 234.8,140.8 270.8,122.8"/>
+<g class="crate-mark" transform="matrix(36 18 0 -36 148.4 126.4)"><path d="M0.15 0.2 H1.05 M0.15 0.8 H1.05" /></g>
+<g class="crate-mark" transform="matrix(36 18 0 -36 198.8 151.6)"><path d="M0.15 0.2 H0.85 M0.15 0.6 H0.85" /></g></g>
+<g class="station" data-station="1"><polygon class="machine top" points="337.4,147.1 391.4,174.1 337.4,201.1 283.4,174.1"/><polygon class="machine left lit" points="283.4,220.9 337.4,247.9 337.4,201.1 283.4,174.1"/><polygon class="machine right" points="391.4,220.9 337.4,247.9 337.4,201.1 391.4,174.1"/><polygon class="slot" points="326.6,163.3 359,179.5 351.8,183.1 319.4,166.9"/><polygon class="sheet" points="326.6,166.9 351.8,179.5 351.8,159.7 326.6,147.1"/></g>
+<g class="station" data-station="3"><polygon class="machine top" points="438.2,197.5 492.2,224.5 438.2,251.5 384.2,224.5"/><polygon class="machine left lit" points="384.2,271.3 438.2,298.3 438.2,251.5 384.2,224.5"/><polygon class="machine right" points="492.2,271.3 438.2,298.3 438.2,251.5 492.2,224.5"/><polygon class="sheet" points="438.2,204.7 477.8,224.5 438.2,244.3 398.6,224.5"/><g class="ink-lines" transform="matrix(36 18 -36 18 438.2 197.5)"><path d="M0.4 0.5 H1.1 M0.4 0.8 H1.0 M0.4 1.05 H0.8"/></g></g>
+<g class="station" data-station="5"><polygon class="machine top" points="539,247.9 593,274.9 539,301.9 485,274.9"/><polygon class="machine left lit" points="485,321.7 539,348.7 539,301.9 485,274.9"/><polygon class="machine right" points="593,321.7 539,348.7 539,301.9 593,274.9"/><g transform="matrix(36 18 0 -36 485 321.7)"><rect class="sheet" x="0.4" y="0.25" width="0.7" height="0.8"/><rect class="clip" x="0.6" y="0.95" width="0.3" height="0.15"/></g></g>
+<g class="station" data-station="6"><polygon class="machine top" points="618.2,287.5 672.2,314.5 618.2,341.5 564.2,314.5"/><polygon class="machine left lit" points="564.2,361.3 618.2,388.3 618.2,341.5 564.2,314.5"/><polygon class="machine right" points="672.2,361.3 618.2,388.3 618.2,341.5 672.2,314.5"/><polygon class="machine top" points="618.2,271.3 643.4,283.9 618.2,296.5 593,283.9"/><polygon class="machine left" points="593,301.9 618.2,314.5 618.2,296.5 593,283.9"/><polygon class="machine right" points="643.4,301.9 618.2,314.5 618.2,296.5 643.4,283.9"/><polygon class="machine top" points="618.2,298.3 625.4,301.9 618.2,305.5 611,301.9"/><polygon class="machine left" points="611,314.5 618.2,318.1 618.2,305.5 611,301.9"/><polygon class="machine right" points="625.4,314.5 618.2,318.1 618.2,305.5 625.4,301.9"/></g>
+<g class="station" data-station="7"><polygon class="machine top" points="697.4,327.1 751.4,354.1 697.4,381.1 643.4,354.1"/><polygon class="machine left lit" points="643.4,400.9 697.4,427.9 697.4,381.1 643.4,354.1"/><polygon class="machine right" points="751.4,400.9 697.4,427.9 697.4,381.1 751.4,354.1"/><g class="drawers" transform="matrix(36 18 0 -36 643.4 400.9)"><path d="M0.1 0.45 H1.4 M0.1 0.9 H1.4"/><path class="handle" d="M0.6 0.68 H0.9 M0.6 1.12 H0.9"/></g></g>
+<g class="station" data-station="8"><polygon class="machine top" points="776.6,366.7 830.6,393.7 776.6,420.7 722.6,393.7"/><polygon class="machine left lit" points="722.6,440.5 776.6,467.5 776.6,420.7 722.6,393.7"/><polygon class="machine right" points="830.6,440.5 776.6,467.5 776.6,420.7 830.6,393.7"/><g transform="matrix(36 18 -36 18 776.6 366.7)"><circle class="lens" cx="0.65" cy="0.65" r="0.36"/><path class="handle-line" d="M0.92 0.92 L1.3 1.3"/></g></g>
+<g class="station" data-station="9"><polygon class="machine top" points="855.8,406.3 909.8,433.3 855.8,460.3 801.8,433.3"/><polygon class="machine left lit" points="801.8,480.1 855.8,507.1 855.8,460.3 801.8,433.3"/><polygon class="machine right" points="909.8,480.1 855.8,507.1 855.8,460.3 909.8,433.3"/><polygon class="machine top" points="852.2,406.3 866.6,413.5 848.6,422.5 834.2,415.3"/><polygon class="machine left" points="834.2,424.3 848.6,431.5 848.6,422.5 834.2,415.3"/><polygon class="machine right" points="866.6,422.5 848.6,431.5 848.6,422.5 866.6,413.5"/><g transform="matrix(36 18 0 -36 801.8 480.1)"><circle class="lens-dark" cx="0.85" cy="0.65" r="0.32"/><circle class="lens-glass" cx="0.85" cy="0.65" r="0.14"/></g></g>
+<g class="station" data-station="10"><polygon class="machine top" points="935,445.9 989,472.9 935,499.9 881,472.9"/><polygon class="machine left lit" points="881,519.7 935,546.7 935,499.9 881,472.9"/><polygon class="machine right" points="989,519.7 935,546.7 935,499.9 989,472.9"/><g transform="matrix(36 18 0 -36 881 519.7)"><rect class="mail-slot" x="0.35" y="0.85" width="0.8" height="0.12"/></g><polygon class="flag-post" points="978.2,485.5 981.1,486.9 981.1,461.7 978.2,460.3"/><polygon class="flag" points="981.1,461.7 964.9,469.8 964.9,479.9 981.1,471.8"/></g>
+<polygon class="post top" points="362.6,208.3 369.8,211.9 362.6,215.5 355.4,211.9"/><polygon class="post left" points="355.4,258.7 362.6,262.3 362.6,215.5 355.4,211.9"/><polygon class="post right" points="369.8,258.7 362.6,262.3 362.6,215.5 369.8,211.9"/>
+<polygon class="post top" points="463.4,258.7 470.6,262.3 463.4,265.9 456.2,262.3"/><polygon class="post left" points="456.2,309.1 463.4,312.7 463.4,265.9 456.2,262.3"/><polygon class="post right" points="470.6,309.1 463.4,312.7 463.4,265.9 470.6,262.3"/>
+<g class="belt"><polygon class="belt top" points="227.6,189.4 976.4,563.8 933.2,585.4 184.4,211"/><polygon class="belt left" points="184.4,225.4 933.2,599.8 933.2,585.4 184.4,211"/><polygon class="belt right" points="976.4,578.2 933.2,599.8 933.2,585.4 976.4,563.8"/></g>
+<path class="belt-run" d="M213.2,203.8 L947.6,571"/>
+<g class="tray"><polygon class="tray top" points="987.2,569.2 1052,601.6 1001.6,626.8 936.8,594.4"/><polygon class="tray left" points="936.8,605.2 1001.6,637.6 1001.6,626.8 936.8,594.4"/><polygon class="tray right" points="1052,612.4 1001.6,637.6 1001.6,626.8 1052,601.6"/><polygon class="tray-well" points="987.2,574.6 1041.2,601.6 1001.6,621.4 947.6,594.4"/></g>
+<path id="belt-path" d="M155.6,176.8 L206,202 L206,200.2 L954.8,574.6 L994.4,598" fill="none" stroke="none" data-stops="0,138.6,158.8,251.3,271.5,364,452.6,541.1,629.7,718.2,806.8,941.3"/>
+<g id="card" transform="translate(994.4 598)">
+<g class="card-issue"><polygon class="card top" points="0,-21.2 32.4,-5 0,11.2 -32.4,-5"/><polygon class="card left" points="-32.4,0 0,16.2 0,11.2 -32.4,-5"/><polygon class="card right" points="32.4,0 0,16.2 0,11.2 32.4,-5"/><g transform="matrix(36 18 -36 18 0 -21.2)"><circle class="glyph" cx="0.45" cy="0.45" r="0.24"/><circle class="glyph-dot" cx="0.45" cy="0.45" r="0.07"/></g></g>
+<g class="card-pr"><polygon class="card top" points="0,-21.2 32.4,-5 0,11.2 -32.4,-5"/><polygon class="card left" points="-32.4,0 0,16.2 0,11.2 -32.4,-5"/><polygon class="card right" points="32.4,0 0,16.2 0,11.2 32.4,-5"/><g transform="matrix(36 18 -36 18 0 -21.2)"><path class="glyph" d="M0.3 0.25 V0.65 M0.62 0.32 V0.65 M0.62 0.32 Q0.62 0.2 0.45 0.2"/><circle class="glyph-dot" cx="0.3" cy="0.68" r="0.07"/><circle class="glyph-dot" cx="0.62" cy="0.68" r="0.07"/><circle class="glyph-dot" cx="0.3" cy="0.22" r="0.07"/></g></g></g>
+<g class="gate" data-gate="1"><polygon class="post top" points="294.2,242.5 301.4,246.1 294.2,249.7 287,246.1"/><polygon class="post left" points="287,292.9 294.2,296.5 294.2,249.7 287,246.1"/><polygon class="post right" points="301.4,292.9 294.2,296.5 294.2,249.7 301.4,246.1"/>
+<line class="bar" x1="294.2" y1="246.1" x2="362.6" y2="211.9" style="transform-origin:294.2px 246.1px"/>
+<g class="ok" transform="translate(272.2 226.1)"><circle r="10"/><path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3"/></g></g>
+<g class="gate" data-gate="2"><polygon class="post top" points="395,292.9 402.2,296.5 395,300.1 387.8,296.5"/><polygon class="post left" points="387.8,343.3 395,346.9 395,300.1 387.8,296.5"/><polygon class="post right" points="402.2,343.3 395,346.9 395,300.1 402.2,296.5"/>
+<line class="bar" x1="395" y1="296.5" x2="463.4" y2="262.3" style="transform-origin:395px 296.5px"/>
+<g class="ok" transform="translate(373 276.5)"><circle r="10"/><path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3"/></g></g>
+<g class="robot" transform="translate(422 553) scale(0.6)"><ellipse class="r-shadow" cx="0" cy="0" rx="120" ry="22"/><path class="r-line r-limb" d="M-60 -206V-231M60 -206V-231"/><path class="r-heart" d="M0 0C-6-6-16-12-16-19C-16-25-11-28-7-28C-3-28 0-24 0-21C0-24 3-28 7-28C11-28 16-25 16-19C16-12 6-6 0 0Z" transform="translate(-60 -231)"/><path class="r-heart" d="M0 0C-6-6-16-12-16-19C-16-25-11-28-7-28C-3-28 0-24 0-21C0-24 3-28 7-28C11-28 16-25 16-19C16-12 6-6 0 0Z" transform="translate(60 -231)"/><rect class="r-shell" x="-50" y="-84" width="100" height="32" rx="10"/><rect class="r-shell" x="-30" y="-54" width="18" height="30" rx="7"/><rect class="r-shell" x="12" y="-54" width="18" height="30" rx="7"/><rect class="r-foot" x="-38" y="-26" width="34" height="12" rx="6"/><rect class="r-foot" x="4" y="-26" width="34" height="12" rx="6"/><g class="r-arm r-arm-l"><path class="r-line r-limb" d="M-100 -141H-170"/><circle class="r-shell" cx="-184" cy="-141" r="14"/></g><g class="r-arm r-arm-r"><path class="r-line r-limb" d="M100 -141H170"/><circle class="r-shell" cx="184" cy="-141" r="14"/></g><rect class="r-shell" x="-100" y="-206" width="200" height="130" rx="28"/><g class="r-eye"><circle class="r-eyeball" cx="-45" cy="-151" r="17"/><circle class="r-pupil" cx="-45" cy="-151" r="8"/><circle class="r-glint" cx="-42" cy="-155" r="2.5"/></g><g class="r-eye"><circle class="r-eyeball" cx="45" cy="-151" r="17"/><circle class="r-pupil" cx="45" cy="-151" r="8"/><circle class="r-glint" cx="48" cy="-155" r="2.5"/></g><path class="r-line" d="M-17 -116Q0 -99 17 -116"/></g>
+<text class="tag" x="399.4" y="166.1" text-anchor="start">feature</text>
+<text class="tag" x="500.2" y="216.5" text-anchor="start">plan</text>
+<text class="tag" x="601" y="266.9" text-anchor="start">evidence</text>
+<text class="tag" x="680.2" y="306.5" text-anchor="start">implement</text>
+<text class="tag" x="759.4" y="346.1" text-anchor="start">refresh agents.md</text>
+<text class="tag" x="838.6" y="385.7" text-anchor="start">review</text>
+<text class="tag" x="917.8" y="425.3" text-anchor="start">evidence capture</text>
+<text class="tag" x="997" y="464.9" text-anchor="start">pull request</text>
+<text class="tag gate-tag" x="280.6" y="318.7" text-anchor="end">you approve</text>
+<text class="tag gate-tag" x="381.4" y="369.1" text-anchor="end">you approve</text>
+<text class="tag crate-tag" x="260.8" y="104.8" text-anchor="start">/fab</text>
+<text class="tag" x="1062" y="616.4" text-anchor="start">yours to merge</text>
+<g id="card-label" transform="translate(994.4 598)"><g class="card-issue"><g class="card-tag"><rect x="-42" y="28" width="84" height="22" rx="4"/><text x="0" y="43.5" text-anchor="middle">issue #27</text></g></g><g class="card-pr"><g class="card-tag"><rect x="-31" y="28" width="62" height="22" rx="4"/><text x="0" y="43.5" text-anchor="middle">PR #28</text></g></g></g>
+</svg>
+<!-- /scene:floor -->
+      </figure>
+      <div class="panel">
+        <h2 id="floor-title" class="panel-title">The factory: eight stages, two stops for you, and fab never merges.</h2>
+        <ol class="stations" id="stations">
+          <li data-step="0" id="station-dock">
+            <h3>/fab: put an issue on the belt</h3>
+            <p class="meta">The loading dock</p>
+            <p>From the repository you want to change, give fab a GitHub issue, or describe an idea and fab opens the issue for you.</p>
+            <div class="cmds">
+              <code class="cmd">/fab https://github.com/owner/repo/issues/27</code>
+              <span class="or"><span>or</span></span>
+              <code class="cmd">/fab add a dark mode toggle</code>
+            </div>
+          </li>
+          <li data-step="1" id="station-feature">
+            <h3>Feature: fab writes the PRD</h3>
+            <p class="meta">Stage 1 of 8, run by create-feature</p>
+            <p>fab writes the product requirements and attaches them to the issue as <code>prd.md</code>.</p>
+          </li>
+          <li data-step="2" id="station-stop-1" class="stop">
+            <h3>You approve the PRD</h3>
+            <p class="meta">Gate 1 of 2</p>
+            <p>Read the PRD. Answer approve, or describe what to change and fab revises it and asks again.</p>
+            <pre><code>approve</code></pre>
+          </li>
+          <li data-step="3" id="station-plan">
+            <h3>Plan: the technical plan</h3>
+            <p class="meta">Stage 2 of 8, run by create-tech-plan</p>
+            <p>fab writes <code>plan.md</code>, a list of developer and QA tasks, and attaches it to the issue.</p>
+          </li>
+          <li data-step="4" id="station-stop-2" class="stop">
+            <h3>You approve the plan</h3>
+            <p class="meta">Gate 2 of 2, the last one</p>
+            <p>Approving the plan starts the build. Every machine after this gate runs without stopping.</p>
+            <pre><code>approve</code></pre>
+          </li>
+          <li data-step="5" id="station-evidence">
+            <h3>Evidence: how a reviewer will check it</h3>
+            <p class="meta">Stage 3 of 8, run by create-evidence-plan</p>
+            <p>fab writes the evidence plan, <code>evidence.md</code>: what a reviewer will need to see.</p>
+          </li>
+          <li data-step="6" id="station-implement">
+            <h3>Implement: one commit per task</h3>
+            <p class="meta">Stage 4 of 8, run by exec-implement</p>
+            <p>Every plan task runs in a fresh subagent, with one local commit each.</p>
+          </li>
+          <li data-step="7" id="station-agents-md">
+            <h3>Refresh AGENTS.md: context kept in sync</h3>
+            <p class="meta">Stage 5 of 8, run by exec-agents-md</p>
+            <p>fab brings the AGENTS.md files of the folders the change touched up to date.</p>
+          </li>
+          <li data-step="8" id="station-review">
+            <h3>Review: the whole change, repaired</h3>
+            <p class="meta">Stage 6 of 8, run by exec-review</p>
+            <p>fab reviews the whole change and fixes what the review finds.</p>
+          </li>
+          <li data-step="9" id="station-evidence-capture">
+            <h3>Evidence capture: proof from the final commit</h3>
+            <p class="meta">Stage 7 of 8, run by exec-evidence</p>
+            <p>fab captures the evidence the evidence plan asked for, from the final commit.</p>
+          </li>
+          <li data-step="10" id="station-pull-request">
+            <h3>Pull request: pushed and opened</h3>
+            <p class="meta">Stage 8 of 8, run by create-github-pr</p>
+            <p>fab pushes the branch, uploads the evidence, and opens the pull request.</p>
+          </li>
+          <li data-step="11" id="station-tray">
+            <h3>Yours to merge</h3>
+            <p class="meta">The tray at the end of the belt</p>
+            <p>Reviewing and merging the pull request is your step; fab never merges. Stop anywhere and run <code>/fab</code> with the same issue to pick up where it left off.</p>
+          </li>
+        </ol>
+        <nav class="jump" aria-label="Jump to a station">
+          <ol>
+            <li><button type="button" data-go="0">/fab</button></li>
+            <li><button type="button" data-go="1">feature</button></li>
+            <li class="stop"><button type="button" data-go="2" aria-label="You approve the PRD">you approve</button></li>
+            <li><button type="button" data-go="3">plan</button></li>
+            <li class="stop"><button type="button" data-go="4" aria-label="You approve the plan">you approve</button></li>
+            <li><button type="button" data-go="5">evidence</button></li>
+            <li><button type="button" data-go="6">implement</button></li>
+            <li><button type="button" data-go="7">refresh agents.md</button></li>
+            <li><button type="button" data-go="8">review</button></li>
+            <li><button type="button" data-go="9">evidence capture</button></li>
+            <li><button type="button" data-go="10">pull request</button></li>
+            <li><button type="button" data-go="11">yours to merge</button></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section id="customize" class="customize" aria-labelledby="customize-title">
+    <div class="wrap">
+      <h2 id="customize-title">Change the factory in one file</h2>
+      <p class="customize-lede">Every machine, gate and model on the floor is a few lines of <code>factory.yaml</code>. <code>/fab-setup</code> gives you your own copy. Commit <code>.agents/factory.yaml</code> to a repository to change the factory for everyone working there.</p>
+      <div class="edits" role="group" aria-label="Edits to try">
+        <button type="button" class="edit" data-edit="model" aria-pressed="false">Run review on Opus</button>
+        <button type="button" class="edit" data-edit="stage" aria-pressed="false">Add a security review</button>
+        <button type="button" class="edit" data-edit="gate" aria-pressed="false">Add a gate before the pull request</button>
+      </div>
+      <p class="visually-hidden" role="status" id="edit-status"></p>
+      <div class="customize-grid">
+        <figure class="mini-wrap">
+<!-- scene:closeup: generated from site/scenes/closeup.mjs by node site/build.mjs; do not edit by hand -->
+<svg class="scene mini-scene" viewBox="-70 -132 670 384" role="img" aria-labelledby="mini-title mini-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="mini-title">The end of the factory floor</title>
+<desc id="mini-desc">The last machines on the belt: review, evidence capture and pull request, then the tray. Each edit to factory.yaml changes this floor: the review machine gets a model tag, a security review machine joins the belt after evidence capture, or a gate stops the belt before the pull request.</desc>
+<defs><linearGradient id="mini-fade-g" gradientUnits="userSpaceOnUse" x1="-70" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="mini-fade" maskUnits="userSpaceOnUse" x="-70" y="-132" width="670" height="384"><rect x="-70" y="-132" width="670" height="384" fill="url(#mini-fade-g)" style="stroke:none"/></mask></defs>
+<g mask="url(#mini-fade)">
+<polygon class="slab" points="-21.6,-97.2 511.2,169.2 360,244.8 -172.8,-21.6"/>
+<polygon class="machine top" points="64.8,-79.2 118.8,-52.2 64.8,-25.2 10.8,-52.2"/><polygon class="machine left" points="10.8,-5.4 64.8,21.6 64.8,-25.2 10.8,-52.2"/><polygon class="machine right" points="118.8,-5.4 64.8,21.6 64.8,-25.2 118.8,-52.2"/><g transform="matrix(36 18 -36 18 64.8 -79.2)"><circle class="lens" cx="0.65" cy="0.65" r="0.36"/><path class="handle-line" d="M0.92 0.92 L1.3 1.3"/></g><polygon class="machine top" points="144,-39.6 198,-12.6 144,14.4 90,-12.6"/><polygon class="machine left" points="90,34.2 144,61.2 144,14.4 90,-12.6"/><polygon class="machine right" points="198,34.2 144,61.2 144,14.4 198,-12.6"/><polygon class="machine top" points="140.4,-39.6 154.8,-32.4 136.8,-23.4 122.4,-30.6"/><polygon class="machine left" points="122.4,-21.6 136.8,-14.4 136.8,-23.4 122.4,-30.6"/><polygon class="machine right" points="154.8,-23.4 136.8,-14.4 136.8,-23.4 154.8,-32.4"/><g transform="matrix(36 18 0 -36 90 34.2)"><circle class="lens-dark" cx="0.85" cy="0.65" r="0.32"/><circle class="lens-glass" cx="0.85" cy="0.65" r="0.14"/></g>
+<g class="ed-ins ed-drop"><polygon class="machine top" points="223.2,0 277.2,27 223.2,54 169.2,27"/><polygon class="machine left" points="169.2,73.8 223.2,100.8 223.2,54 169.2,27"/><polygon class="machine right" points="277.2,73.8 223.2,100.8 223.2,54 277.2,27"/><g transform="matrix(36 18 0 -36 169.2 73.8)"><path class="sheet" d="M0.55 1.08 L0.87 0.96 V0.62 Q0.87 0.32 0.55 0.16 Q0.23 0.32 0.23 0.62 V0.96 Z"/><path class="shield-check" d="M0.4 0.64 L0.52 0.5 L0.72 0.78"/></g></g>
+<g class="ed-shift"><polygon class="machine top" points="223.2,0 277.2,27 223.2,54 169.2,27"/><polygon class="machine left" points="169.2,73.8 223.2,100.8 223.2,54 169.2,27"/><polygon class="machine right" points="277.2,73.8 223.2,100.8 223.2,54 277.2,27"/><g transform="matrix(36 18 0 -36 169.2 73.8)"><rect class="mail-slot" x="0.35" y="0.85" width="0.8" height="0.12"/></g><polygon class="flag-post" points="266.4,39.6 269.3,41 269.3,15.8 266.4,14.4"/><polygon class="flag" points="269.3,15.8 253.1,23.9 253.1,34 269.3,25.9"/></g>
+<g class="ed-shift"><g class="ed-gate"><polygon class="post top" points="154.8,14.4 162,18 154.8,21.6 147.6,18"/><polygon class="post left" points="147.6,64.8 154.8,68.4 154.8,21.6 147.6,18"/><polygon class="post right" points="162,64.8 154.8,68.4 154.8,21.6 162,18"/></g></g>
+<g class="belt"><polygon class="belt top" points="-43.2,-36 136.8,54 93.6,75.6 -86.4,-14.4"/><polygon class="belt left" points="-86.4,0 93.6,90 93.6,75.6 -86.4,-14.4"/><polygon class="belt right" points="136.8,68.4 93.6,90 93.6,75.6 136.8,54"/></g><path class="belt-run" d="M-57.6,-21.6 L108,61.2"/>
+<g class="ed-ins"><g class="belt"><polygon class="belt top" points="136.8,54 216,93.6 172.8,115.2 93.6,75.6"/><polygon class="belt left" points="93.6,90 172.8,129.6 172.8,115.2 93.6,75.6"/><polygon class="belt right" points="216,108 172.8,129.6 172.8,115.2 216,93.6"/></g><path class="belt-run" d="M122.4,68.4 L187.2,100.8"/></g>
+<g class="ed-shift"><g class="belt"><polygon class="belt top" points="136.8,54 252,111.6 208.8,133.2 93.6,75.6"/><polygon class="belt left" points="93.6,90 208.8,147.6 208.8,133.2 93.6,75.6"/><polygon class="belt right" points="252,126 208.8,147.6 208.8,133.2 252,111.6"/></g><path class="belt-run" d="M122.4,68.4 L223.2,118.8"/><g class="tray"><polygon class="tray top" points="262.8,117 327.6,149.4 277.2,174.6 212.4,142.2"/><polygon class="tray left" points="212.4,153 277.2,185.4 277.2,174.6 212.4,142.2"/><polygon class="tray right" points="327.6,160.2 277.2,185.4 277.2,174.6 327.6,149.4"/><polygon class="tray-well" points="262.8,122.4 316.8,149.4 277.2,169.2 223.2,142.2"/></g></g>
+<polygon class="card top" points="84.6,28.3 117,44.5 84.6,60.7 52.2,44.5"/><polygon class="card left" points="52.2,49.5 84.6,65.7 84.6,60.7 52.2,44.5"/><polygon class="card right" points="117,49.5 84.6,65.7 84.6,60.7 117,44.5"/><g transform="matrix(36 18 -36 18 84.6 28.3)"><circle class="glyph" cx="0.45" cy="0.45" r="0.24"/><circle class="glyph-dot" cx="0.45" cy="0.45" r="0.07"/></g>
+<g class="ed-shift"><g class="ed-gate"><polygon class="post top" points="86.4,48.6 93.6,52.2 86.4,55.8 79.2,52.2"/><polygon class="post left" points="79.2,99 86.4,102.6 86.4,55.8 79.2,52.2"/><polygon class="post right" points="93.6,99 86.4,102.6 86.4,55.8 93.6,52.2"/><line class="mini-bar" x1="86.4" y1="52.2" x2="154.8" y2="18" style="transform-origin:86.4px 52.2px"/><text class="tag gate-tag" x="72.8" y="124.8" text-anchor="end">you approve</text></g></g>
+<text class="tag" x="126.8" y="-60.2" text-anchor="start">review</text><text class="tag" x="206" y="-20.6" text-anchor="start">evidence capture</text>
+<g class="ed-ins ed-drop"><text class="tag" x="285.2" y="19" text-anchor="start">security review</text></g>
+<g class="ed-shift"><text class="tag" x="285.2" y="19" text-anchor="start">pull request</text><text class="tag" x="337.6" y="164.2" text-anchor="start">yours to merge</text></g>
+<g transform="translate(64.8 -110.2)"><g class="ed-model"><g class="card-tag"><rect x="-44" y="-14" width="88" height="24" rx="12"/><text x="0" y="3.5" text-anchor="middle">opus</text></g><path class="model-pin" d="M0 10 V30"/></g></g>
+</g></svg>
+<!-- /scene:closeup -->
+        </figure>
+        <figure class="yaml-panel">
+          <figcaption><code>~/.agents/fab/factory.yaml</code></figcaption>
+          <div class="yaml">
+          <div class="ln"><span class="k">stages:</span></div>
+          <div class="ln">  <span class="c"># the stages before review</span></div>
+          <div class="ln">  <span class="k">review:</span></div>
+          <div class="ln">    <span class="k">skill:</span> exec-review</div>
+          <div class="ln add" data-edit="model">    <span class="k">model:</span> { claude: opus }</div>
+          <div class="ln">    <span class="k">to:</span> evidence-capture</div>
+          <div class="ln"> </div>
+          <div class="ln">  <span class="k">evidence-capture:</span></div>
+          <div class="ln">    <span class="k">skill:</span> exec-evidence</div>
+          <div class="ln del" data-edit="stage">    <span class="k">to:</span> pull-request</div>
+          <div class="ln add" data-edit="stage">    <span class="k">to:</span> security-review</div>
+          <div class="ln"> </div>
+          <div class="ln add" data-edit="stage">  <span class="k">security-review:</span></div>
+          <div class="ln add" data-edit="stage">    <span class="k">skill:</span> security-review</div>
+          <div class="ln add" data-edit="stage">    <span class="k">to:</span> pull-request</div>
+          <div class="ln add" data-edit="stage"> </div>
+          <div class="ln">  <span class="k">pull-request:</span></div>
+          <div class="ln">    <span class="k">skill:</span> create-github-pr</div>
+          <div class="ln add" data-edit="gate">    <span class="k">gates:</span></div>
+          <div class="ln add" data-edit="gate">      <span class="k">publish:</span></div>
+          <div class="ln add" data-edit="gate">        <span class="k">at:</span> before</div>
+          <div class="ln add" data-edit="gate">        <span class="k">prompt:</span> Open the pull request?</div>
+          <div class="ln">    <span class="k">to:</span> end</div>
+          </div>
+        </figure>
+      </div>
+      <p class="note">An excerpt: each stage also says what it writes and when it is done. The fab skill's <a href="https://github.com/neekipatel/fab/blob/main/skills/fab/references/authoring.md">guide to writing a factory</a> covers every field.</p>
+    </div>
+  </section>
+
+  <section id="start" class="closing" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="closing-grid">
+        <div>
+          <h2 id="start-title">Three commands to your first pull request</h2>
+          <ol class="commands">
+            <li>
+              <strong>Install</strong>
+              <code class="cmd">npx skills add neekipatel/fab</code>
+              <p class="note">Asks which agent to install for. Without prompts: <code>-a claude-code -y</code> (or <code>-a codex</code>, <code>-a opencode</code>, <code>-a pi</code>); add <code>-g</code> to install for your user. Needs Node.js 22.20 or newer, <code>gh</code> signed in, and git.</p>
+            </li>
+            <li>
+              <strong>Set up once</strong>
+              <code class="cmd">/fab-setup</code>
+              <p class="note">Copies the factory to <code>~/.agents/fab/factory.yaml</code>, picks a model for each stage, and checks <code>gh</code>, Node.js, and your AGENTS.md.</p>
+            </li>
+            <li>
+              <strong>Run it</strong>
+              <div class="cmds">
+                <code class="cmd">/fab https://github.com/owner/repo/issues/27</code>
+                <span class="or"><span>or</span></span>
+                <code class="cmd">/fab add a dark mode toggle</code>
+              </div>
+              <p class="note">From the repository you want to change. Run <code>/fab</code> with nothing after it to list the work items in the repository.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h2 id="agents-title">Works with your agent</h2>
+          <table class="agents" aria-labelledby="agents-title">
+            <thead><tr><th scope="col">Agent</th><th scope="col">Skill form</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Claude Code</th><td><code>/&lt;skill&gt;</code></td><td><code>/fab-setup</code></td></tr>
+              <tr><th scope="row">Codex</th><td><code>$&lt;skill&gt;</code></td><td><code>$fab-setup</code></td></tr>
+              <tr><th scope="row">OpenCode</th><td><code>@&lt;skill&gt;</code></td><td><code>@fab-setup</code></td></tr>
+              <tr><th scope="row">Pi</th><td><code>/skill:&lt;skill&gt;</code></td><td><code>/skill:fab-setup</code></td></tr>
+            </tbody>
+          </table>
+          <ul class="facts">
+            <li><code>~/.agents/fab/factory.yaml</code> is your own factory. A repository's <code>.agents/factory.yaml</code> overrides it for everyone working there, and any stage can have its own model.</li>
+            <li>To send an approved document back, ask fab to revise it; the new version reopens that review.</li>
+            <li><code>/retro</code> runs a blameless retrospective when a run needed correcting.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <h2 id="skills-title">The 14 skills</h2>
+        <dl class="skills" aria-labelledby="skills-title">
+          <div><dt>fab-setup</dt><dd>Onboards you: copies the factory to <code>~/.agents/fab/factory.yaml</code> and picks a model per stage.</dd></div>
+          <div><dt>fab</dt><dd>Runs the whole factory on a work item, resumes it, or shows where it is.</dd></div>
+          <div><dt>create-feature</dt><dd>Writes or revises the PRD from an issue or an idea and keeps it on the issue.</dd></div>
+          <div><dt>create-tech-plan</dt><dd>Writes the technical plan of developer and QA tasks from the PRD.</dd></div>
+          <div><dt>create-evidence-plan</dt><dd>Writes the evidence plan a reviewer uses to check the work.</dd></div>
+          <div><dt>exec-implement</dt><dd>Implements every plan task in a fresh subagent, one local commit each.</dd></div>
+          <div><dt>exec-agents-md</dt><dd>Brings the AGENTS.md files of the changed folders in sync.</dd></div>
+          <div><dt>exec-review</dt><dd>Reviews the whole change and fixes what the review finds.</dd></div>
+          <div><dt>exec-evidence</dt><dd>Captures the reviewer evidence from the final commit.</dd></div>
+          <div><dt>create-github-pr</dt><dd>Pushes the branch, uploads the evidence, and opens the pull request.</dd></div>
+          <div><dt>github-issue-artifacts</dt><dd>Reads and updates the files attached to a GitHub issue.</dd></div>
+          <div><dt>agents-md-sync</dt><dd>Creates, refreshes, or checks the AGENTS.md files of a repository.</dd></div>
+          <div><dt>create-dev-agent</dt><dd>Interviews you, mines a reference repo or the docs, and writes a new developer, QA, or reviewer agent for a stack.</dd></div>
+          <div><dt>retro</dt><dd>Runs a blameless retrospective on a run that needed correcting and, with your approval, files the fixes as issues.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>fab is open source under the MIT license.</p>
+    <ul>
+      <li><a href="https://github.com/neekipatel/fab">GitHub</a></li>
+      <li><a href="https://github.com/neekipatel/fab/releases">Releases</a></li>
+      <li><a href="https://github.com/neekipatel/fab/issues">Issues</a></li>
+      <li><a href="https://github.com/vercel-labs/skills">The skills installer</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
