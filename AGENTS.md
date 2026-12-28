@@ -13,12 +13,12 @@ fab is a software factory for coding agents, shipped as a package of 14 agent sk
 ```text
 .
 ├── package.json        # version (semver, private) and `npm test`; no dependencies
-├── README.md           # user docs: install, /fab-setup, /fab, skill table, develop, release
+├── README.md           # user docs: install, /fab-onboard, /fab, skill table, develop, release
 ├── skills/             # the 14 shipped skills, one folder each
 │   ├── fab/                    # orchestrator: SKILL.md, bundled factory.yaml,
 │   │   ├── assets/             #   fab.mjs CLI, factory.mjs, state.mjs, yaml.mjs, factory.schema.json
 │   │   └── references/         #   authoring.md (factory.yaml field reference)
-│   ├── fab-setup/              # onboarding; its first fenced block is the banner the README must open with
+│   ├── fab-onboard/             # onboarding; its first fenced block is the banner the README must open with
 │   ├── create-dev-agent/       # standalone: author a new *.agent.md for a role and stack
 │   ├── create-feature/         # stage: PRD
 │   ├── create-tech-plan/       # stage: technical plan (template, validator, architecture principles)
@@ -62,7 +62,7 @@ Inside a skill folder: `SKILL.md` (required), `assets/` for scripts, schemas, an
 - Test names often carry the plan task and scenario IDs that introduced them (for example `QA-001-S02`); keep that style when adding plan-driven tests.
 
 ### Docs
-- Keep the README in sync with behavior changes. It must open with the same banner as the first fenced block in `skills/fab-setup/SKILL.md`.
+- Keep the README in sync with behavior changes. It must open with the same banner as the first fenced block in `skills/fab-onboard/SKILL.md`.
 - When a change makes an AGENTS.md inaccurate, update it in the same change.
 - The website (`site/public/index.html`) states the install command, the stages and gates of the bundled factory, and the 14 skills. Update it in the same change as any of those; `tests/site.test.mjs` fails until the page matches. `site/AGENTS.md` says how, including regenerating the scenes with `node site/build.mjs`.
 

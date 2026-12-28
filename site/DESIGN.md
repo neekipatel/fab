@@ -5,7 +5,7 @@ How the site looks and why. [AGENTS.md](AGENTS.md) covers how to edit, check and
 ## The brief
 
 - **Audience:** developers who already use a coding agent (Claude Code, Codex, OpenCode, Pi) and have never heard of fab.
-- **Job:** in a few seconds, show what fab does (a GitHub issue or an idea goes in, a pull request comes out, and you approve two documents on the way), then get them to run three commands: `npx skills add neekipatel/fab`, `/fab-setup`, `/fab <issue or idea>`.
+- **Job:** in a few seconds, show what fab does (a GitHub issue or an idea goes in, a pull request comes out, and you approve two documents on the way), then get them to run three commands: `npx skills add neekipatel/fab`, `/fab-onboard`, `/fab <issue or idea>`.
 - **Tone:** modern, clean, visual. It's an open-source tool, so there's no pricing, no sign-up, and no marketing claims.
 
 ## The idea: the page is the factory floor
@@ -43,7 +43,7 @@ Five rounds of prototypes, each reviewed by the owner. The prototypes themselves
 3. **Eight more:** four pastels on off-white (Sorbet, Mint, Lavender, Cloud) and four Tron-style neon grids on dark (Grid, Ember, Synth, Circuit). **The owner chose light backgrounds with pastel colours over dark and neon.**
 4. **Six orange pastels on an off-white that is not tinted blue or lavender:** Apricot, Melon, Creamsicle, Cantaloupe, Tangerine, Clay. **Tangerine won.**
 5. **Tangerine as the base,** with these changes:
-   - The loading dock says `/fab`. The install command and `/fab-setup` live in the hero and in "Three commands", not on the floor.
+   - The loading dock says `/fab`. The install command and `/fab-onboard` live in the hero and in "Three commands", not on the floor.
    - The floor labels, the side panel and the jump list all use the same names, in the same order.
    - Step 3, "Run it", shows its two commands joined by an "or" pill.
    - The skills are listed in order.
@@ -59,7 +59,7 @@ Five rounds of prototypes, each reviewed by the owner. The prototypes themselves
 | Belt | Mint `#CFEDE0` with white dashes | Charcoal (too heavy). Stone blended into the floor. Lilac competed with the blue gates. |
 | A toggle that is on | Light orange `#FFCFA8` (the "or" pill colour) with a white check circle | A dark check circle on strong orange ("the black on orange doesn't look great"). Mint toggles and mint added-lines: an overreach, undone. |
 | Floor labels | `refresh agents.md`, `evidence capture`, `pull request` | The stage keys `agents-md`, `evidence-capture`, `pull-request` |
-| The dock | `/fab` | `/fab-setup`, and an `npx skills add` crate label |
+| The dock | `/fab` | `/fab-onboard`, and an `npx skills add` crate label |
 | Palette picker | One palette, no picker | The 21-palette switcher used for exploring |
 
 **The lesson from the toggles:** when the owner asks for an alternative to one thing, change that thing. The toggle feedback asked for a lighter orange, like an element already on the page. The first fix restyled more than that, and it had to be undone.
@@ -131,7 +131,7 @@ The sections, top to bottom:
 3. **The floor** (`#floor`): an 800vh section with a sticky stage. The scene is on the left and the side panel on the right: the station text, then the jump list.
 4. **Change the factory in one file** (`#customize`): three toggles, then the close-up floor beside the YAML excerpt.
 5. **Three commands to your first pull request** (`#start`): numbered, because they are a sequence. Beside them sit "Works with your agent" and three facts.
-6. **The 14 skills:** two columns that read top to bottom. The order is fab-setup, fab, the eight stage skills in factory order, then the helpers.
+6. **The 14 skills:** two columns that read top to bottom. The order is fab-onboard, fab, the eight stage skills in factory order, then the helpers.
 7. **Footer.**
 
 **Widths:**

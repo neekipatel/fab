@@ -206,7 +206,7 @@
   <section id="customize" class="customize" aria-labelledby="customize-title">
     <div class="wrap">
       <h2 id="customize-title">Change the factory in one file</h2>
-      <p class="customize-lede">Every machine, gate and model on the floor is a few lines of <code>factory.yaml</code>. <code>/fab-setup</code> gives you your own copy. Commit <code>.agents/factory.yaml</code> to a repository to change the factory for everyone working there.</p>
+      <p class="customize-lede">Every machine, gate and model on the floor is a few lines of <code>factory.yaml</code>. <code>/fab-onboard</code> gives you your own copy. Commit <code>.agents/factory.yaml</code> to a repository to change the factory for everyone working there.</p>
       <div class="edits" role="group" aria-label="Edits to try">
         <button type="button" class="edit" data-edit="model" aria-pressed="false">Run review on Opus</button>
         <button type="button" class="edit" data-edit="stage" aria-pressed="false">Add a security review</button>
@@ -284,7 +284,7 @@
             </li>
             <li>
               <strong>Set up once</strong>
-              <code class="cmd">/fab-setup</code>
+              <code class="cmd">/fab-onboard</code>
               <p class="note">Copies the factory to <code>~/.agents/fab/factory.yaml</code>, picks a model for each stage, and checks <code>gh</code>, Node.js, and your AGENTS.md.</p>
             </li>
             <li>
@@ -303,10 +303,10 @@
           <table class="agents" aria-labelledby="agents-title">
             <thead><tr><th scope="col">Agent</th><th scope="col">Skill form</th><th scope="col">Example</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Claude Code</th><td><code>/&lt;skill&gt;</code></td><td><code>/fab-setup</code></td></tr>
-              <tr><th scope="row">Codex</th><td><code>$&lt;skill&gt;</code></td><td><code>$fab-setup</code></td></tr>
-              <tr><th scope="row">OpenCode</th><td><code>@&lt;skill&gt;</code></td><td><code>@fab-setup</code></td></tr>
-              <tr><th scope="row">Pi</th><td><code>/skill:&lt;skill&gt;</code></td><td><code>/skill:fab-setup</code></td></tr>
+              <tr><th scope="row">Claude Code</th><td><code>/&lt;skill&gt;</code></td><td><code>/fab-onboard</code></td></tr>
+              <tr><th scope="row">Codex</th><td><code>$&lt;skill&gt;</code></td><td><code>$fab-onboard</code></td></tr>
+              <tr><th scope="row">OpenCode</th><td><code>@&lt;skill&gt;</code></td><td><code>@fab-onboard</code></td></tr>
+              <tr><th scope="row">Pi</th><td><code>/skill:&lt;skill&gt;</code></td><td><code>/skill:fab-onboard</code></td></tr>
             </tbody>
           </table>
           <ul class="facts">
@@ -320,7 +320,7 @@
       <div class="skills-block">
         <h2 id="skills-title">The 14 skills</h2>
         <dl class="skills" aria-labelledby="skills-title">
-          <div><dt>fab-setup</dt><dd>Onboards you: copies the factory to <code>~/.agents/fab/factory.yaml</code> and picks a model per stage.</dd></div>
+          <div><dt>fab-onboard</dt><dd>Onboards you: copies the factory to <code>~/.agents/fab/factory.yaml</code> and picks a model per stage.</dd></div>
           <div><dt>fab</dt><dd>Runs the whole factory on a work item, resumes it, or shows where it is.</dd></div>
           <div><dt>create-feature</dt><dd>Writes or revises the PRD from an issue or an idea and keeps it on the issue.</dd></div>
           <div><dt>create-tech-plan</dt><dd>Writes the technical plan of developer and QA tasks from the PRD.</dd></div>
