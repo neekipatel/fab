@@ -1,0 +1,44 @@
+# Publishes site/public to GitHub Pages: https://neekipatel.github.io/fab/
+# One-time setup in the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# site/AGENTS.md explains how the site is built and checked.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'tests/site.test.mjs'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A newer push waits for the one in progress instead of cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # The scenes are current, the page matches the skills and the factory, and every link resolves.
+      - name: Check the site
+        run: node --test tests/site.test.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/public
+      - id: deployment
+        uses: actions/deploy-pages@v5
