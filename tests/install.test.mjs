@@ -23,7 +23,7 @@ const EXPECTED_SKILLS = [
   'exec-implement',
   'exec-review',
   'fab',
-  'fab-setup',
+  'fab-onboard',
   'github-issue-artifacts',
   'retro',
 ];

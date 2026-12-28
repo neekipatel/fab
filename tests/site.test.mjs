@@ -32,11 +32,11 @@ test('site: every page carries the scenes site/scenes draws (run node site/build
   assert.match(index, /<!-- scene:closeup\b/, 'site/public/index.html has no close-up scene');
 });
 
-test('site: the skills list names every shipped skill once, fab-setup and fab first', () => {
+test('site: the skills list names every shipped skill once, fab-onboard and fab first', () => {
   const shipped = readdirSync(path.join(ROOT, 'skills')).filter((name) => existsSync(path.join(ROOT, 'skills', name, 'SKILL.md')));
   const listed = [...index.matchAll(/<dt>([a-z-]+)<\/dt>/g)].map((m) => m[1]);
   assert.deepEqual([...listed].sort(), [...shipped].sort(), 'update "The N skills" in site/public/index.html');
-  assert.deepEqual(listed.slice(0, 2), ['fab-setup', 'fab']);
+  assert.deepEqual(listed.slice(0, 2), ['fab-onboard', 'fab']);
   assert.match(index, new RegExp(`>The ${shipped.length} skills<`));
 });
 
@@ -46,7 +46,7 @@ test('site: the floor walks the bundled factory, stage by stage and gate by gate
   const stations = [...index.matchAll(/Stage (\d+) of (\d+), run by ([a-z-]+)/g)];
   assert.deepEqual(stations.map((m) => m[3]), skills, 'the side panel stations must follow skills/fab/factory.yaml');
   stations.forEach((m, i) => assert.deepEqual([Number(m[1]), Number(m[2])], [i + 1, skills.length], `station "${m[0]}"`));
-  // After fab-setup and fab, the skills list names the stage skills in factory order.
+  // After fab-onboard and fab, the skills list names the stage skills in factory order.
   const listed = [...index.matchAll(/<dt>([a-z-]+)<\/dt>/g)].map((m) => m[1]);
   assert.deepEqual(listed.slice(2, 2 + skills.length), skills);
   const gates = stages.flatMap((s) => s.gates ?? []);

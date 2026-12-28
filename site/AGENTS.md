@@ -91,7 +91,7 @@ Everything on the page must be true of fab today. No invented features, metrics,
 |---|---|
 | `npx skills add neekipatel/fab`, the `-a`, `-y`, `-g` flags, Node.js 22.20, `gh`, git | README "Install" |
 | Claude Code `/`, Codex `$`, OpenCode `@`, Pi `/skill:` | README "Start a skill in your agent" |
-| `~/.agents/fab/factory.yaml`, repository `.agents/factory.yaml` overrides it | `skills/fab-setup/SKILL.md`, `skills/fab/SKILL.md` |
+| `~/.agents/fab/factory.yaml`, repository `.agents/factory.yaml` overrides it | `skills/fab-onboard/SKILL.md`, `skills/fab/SKILL.md` |
 | The eight stages, their skills, the two gates | `skills/fab/factory.yaml` (tested) |
 | The 14 skills and their one-line descriptions | `skills/` (tested) and the README skill table |
 | The YAML excerpt in "Change the factory" | `skills/fab/references/authoring.md` |

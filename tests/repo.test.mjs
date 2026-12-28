@@ -23,7 +23,7 @@ const EXPECTED_SKILLS = [
   'exec-implement',
   'exec-review',
   'fab',
-  'fab-setup',
+  'fab-onboard',
   'github-issue-artifacts',
   'retro',
 ];
@@ -60,7 +60,7 @@ test('QA-001-S01: exactly the 14 skills, each named after its folder', () => {
   }
   assert.equal(folders.length, 14);
   assert.deepEqual([...folders].sort(), [...EXPECTED_SKILLS].sort());
-  assert.ok(folders.includes('fab-setup'));
+  assert.ok(folders.includes('fab-onboard'));
   assert.ok(!folders.includes('setup'));
 });
 
@@ -113,7 +113,7 @@ test('QA-001-S03: the bundled factory validates and finds every stage skill', ()
 
 test('QA-001-S04: no reference to the old skill name', () => {
   const patterns = [
-    // Boundary so `/fab-setup` and `fab-setup` do not match.
+    // Boundary so `/fab-onboard` and `fab-onboard` do not match.
     /(^|[^\w-])\/setup\b/,
     /`setup` skill/,
     /name: setup\b/,
@@ -157,10 +157,10 @@ test('issue #11: exec-implement ships its agents with portable frontmatter and t
   assert.match(readFileSync(path.join(SKILLS_DIR, 'exec-implement', 'references', 'shared.md'), 'utf8'), /<skill-dir>\/agents\/\*\.agent\.md/);
 });
 
-test('QA-001-S05: README opens with the fab-setup banner', () => {
+test('QA-001-S05: README opens with the fab-onboard banner', () => {
   const readme = readFileSync(README, 'utf8');
-  const banner = firstFencedBlock(readFileSync(path.join(SKILLS_DIR, 'fab-setup', 'SKILL.md'), 'utf8'));
-  assert.ok(banner, 'skills/fab-setup/SKILL.md has no fenced block');
+  const banner = firstFencedBlock(readFileSync(path.join(SKILLS_DIR, 'fab-onboard', 'SKILL.md'), 'utf8'));
+  assert.ok(banner, 'skills/fab-onboard/SKILL.md has no fenced block');
   assert.equal(firstFencedBlock(readme), banner);
   assert.ok(readme.includes('npx skills add neekipatel/fab'));
 });

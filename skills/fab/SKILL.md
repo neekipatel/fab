@@ -32,7 +32,7 @@ fab uses the first of these that exists:
 
 1. `--factory <path>`, when the user names one
 2. `.agents/factory.yaml` at the repository root: the team's own factory
-3. `~/.agents/fab/factory.yaml`: the user's own factory, written by the `fab-setup` skill
+3. `~/.agents/fab/factory.yaml`: the user's own factory, written by the `fab-onboard` skill
 4. the bundled `factory.yaml` beside this file
 
 A factory lists **stages**. Each stage runs one skill and declares its **outputs** (files, optionally mirrored as GitHub issue artifacts), the **done** checks that say its work is finished, optional **gates** (questions for a person, asked after the work, or `at: before` it), optional **rework** routes back to an earlier stage, and **to**: the next stage. [references/authoring.md](references/authoring.md) documents every field. Read it only when the user asks to change, write, or explain a factory.

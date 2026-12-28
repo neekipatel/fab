@@ -69,12 +69,12 @@ Each agent starts a skill its own way. Anything after the skill name is passed t
 
 The rest of this README uses the Claude Code form. In another agent, use that agent's form from the table.
 
-## Set up: `/fab-setup`
+## Set up: `/fab-onboard`
 
 Run it once, after you install:
 
 ```text
-/fab-setup
+/fab-onboard
 ```
 
 It walks you through five steps:
@@ -152,7 +152,7 @@ fab ships these 14 skills. You can also start any of them on its own.
 | Skill | What it does |
 |---|---|
 | [fab](skills/fab/SKILL.md) | Runs the whole factory on a work item, resumes it, or shows where it is. |
-| [fab-setup](skills/fab-setup/SKILL.md) | Onboards you: copies the factory to `~/.agents/fab/factory.yaml` and picks a model per stage. |
+| [fab-onboard](skills/fab-onboard/SKILL.md) | Onboards you: copies the factory to `~/.agents/fab/factory.yaml` and picks a model per stage. |
 | [create-feature](skills/create-feature/SKILL.md) | Writes or revises the PRD from an issue or an idea and keeps it on the issue. |
 | [create-tech-plan](skills/create-tech-plan/SKILL.md) | Writes the technical plan of developer and QA tasks from the PRD. |
 | [create-dev-agent](skills/create-dev-agent/SKILL.md) | Interviews you, mines a reference repo or the docs, and writes a new developer, QA, or reviewer agent for a stack. |
